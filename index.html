@@ -225,7 +225,7 @@ html{overflow-x:clip}
 .dedicatoria.lado{position:absolute;z-index:6;padding:0;margin:0}
 .dedicatoria.lado .orn{margin-bottom:10px}
 .dedicatoria.lado .orn::before,.dedicatoria.lado .orn::after{width:clamp(28px,4vw,60px)}
-.dedicatoria.lado p{font-size:calc(clamp(17px,1.25vw,23px)*var(--texto-k,1));max-width:26ch;text-wrap:balance}
+.dedicatoria.lado p{font-size:calc(clamp(17px,1.25vw,23px)*var(--texto-k,1));max-width:26ch}
 .dedicatoria.lado.estrecha p{font-size:15px;line-height:1.3}
 .dedicatoria.lado.estrecha .orn{margin-bottom:6px}
 .dedicatoria.lado.estrecha .motivo{margin-bottom:8px}
@@ -250,9 +250,8 @@ html{overflow-x:clip}
 .arbol-wrap .regalos{position:absolute;left:0;bottom:-10%;width:100%;height:auto;filter:drop-shadow(0 6px 8px rgba(0,0,0,.16))}
 .arbol-normal.con-regalos .arbol-wrap{margin-bottom:10%}
 .dedicatoria .sel{display:none!important}
-.dedicatoria .orn.sel.on{display:flex!important}
 .dedicatoria p.sel.on,.dedicatoria img.sel.on{display:block!important}
-.dedicatoria.medir .sel{display:block!important;visibility:hidden}.dedicatoria.medir .orn.sel{display:flex!important}
+.dedicatoria.medir .sel{display:block!important;visibility:hidden}
 .motivo .arboln{height:clamp(200px,24vw,300px);width:auto}
 .dedicatoria.lado .motivo .arboln{height:var(--alto-motivo,260px)}
 /* guirnalda de abeto bajo la franja granate, a todo lo ancho (mosaico sin costuras) */
@@ -266,11 +265,12 @@ html{overflow-x:clip}
 .movil .bola-nieve{display:none!important}
 /* postal de Fin de año */
 .motivo .postal{position:relative;width:min(78vw,300px);border-radius:14px;overflow:hidden;box-shadow:0 18px 40px rgba(42,26,28,.28);outline:1px solid #c8a050;outline-offset:-6px}
-.motivo .postal img{width:100%;height:auto;aspect-ratio:520/650;display:block}
+.motivo .postal img{width:100%;height:auto;aspect-ratio:2/3;display:block}
 .motivo .postal .anio{position:absolute;top:9%;right:8%;font-family:var(--serif);font-style:italic;font-size:clamp(26px,3.2vw,38px);color:#e6cf95;letter-spacing:.02em;text-shadow:0 2px 10px rgba(0,0,0,.6);line-height:1}
 .motivo .postal .anio small{display:block;font-size:.42em;letter-spacing:.3em;text-transform:uppercase;font-style:normal;color:#fdf8f0;opacity:.9;margin-bottom:4px}
 /* dedicatoria: bloque tipográfico centrado bajo la cabecera */
 .dedicatoria{display:none;text-align:center;padding:0 0 28px}
+.dedicatoria p{text-wrap:balance}
 .dedicatoria.on{display:block}
 .dedicatoria p{font-family:var(--serif);font-style:italic;font-size:clamp(20px,2.3vw,30px);line-height:1.35;color:var(--granate);max-width:30ch;margin:0 auto}
 .dedicatoria .orn{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:12px;color:var(--oro)}
@@ -283,6 +283,8 @@ html{overflow-x:clip}
 .movil .dedicatoria .motivo{margin-bottom:12px}
 .movil .dedicatoria{margin-top:-22px;padding-bottom:18px}
 .movil .motivo .arboln{height:160px}
+.movil .dedicatoria p{font-size:18px;line-height:1.35}
+.movil .orn{margin-bottom:8px}
 .movil .arbol-normal{padding-bottom:10px}
 .movil .arbol-wrap .regalos{filter:none}
 .movil .col .mini-regalo{width:44px;right:6px}
@@ -297,7 +299,7 @@ html{overflow-x:clip}
 <image data-href="img/fiestas/bola_oro.webp" x="87" y="58" width="170" height="196"/>
 <image data-href="img/fiestas/bola_blanca.webp" x="203" y="242" width="130" height="150"/>
 <image data-href="img/fiestas/bola_blanca.webp" x="12" y="180" width="116" height="134"/>
-</svg></div><div class="guirnalda" data-capa="base" aria-hidden="true"></div><div class="bola-nieve" data-capa="base" aria-hidden="true"><img data-src="img/fiestas/velas.webp" width="700" height="566" alt=""></div><div class="banda"><span>TXOKO NERBITARTE · BILBAO</span><span>desde 1976</span></div>
+</svg></div><div class="guirnalda" data-capa="base" aria-hidden="true"></div><div class="bola-nieve" data-capa="base" aria-hidden="true"><img data-src="img/fiestas/velas.webp" width="640" height="518" alt=""></div><div class="banda"><span>TXOKO NERBITARTE · BILBAO</span><span>desde 1976</span></div>
 <div class="marco">
 <!-- Adornos de temporada (licencia de contenido de Pixabay; autores y enlaces en CREDITS.md): bolas (lumixdesigner), guirnalda (jawadbey), velas de adviento (Myriams-Fotos), estrella verde (guvo59), campanas y lazo, arbol (darkmoon), regalos al pie del arbol (fazlerabbi), postal de fin de ano (fotografia propia), Reyes Magos (flutie8211), estrella de Belen (doktorkleinmusic), regalos de Reyes (recortados de la misma guirnalda de jawadbey). -->
 <section class="hero">
@@ -316,7 +318,7 @@ html{overflow-x:clip}
 <span class="ayuda">Reservas, turnos de bodeguero y tu cuenta.</span>
 </div>
 </section>
-<div class="dedicatoria arbol-normal" data-capa="arbol"><div class="motivo"><span class="arbol-wrap"><img class="arboln" data-src="img/fiestas/arbol_sinregalos.webp" width="526" height="600" alt=""><img class="regalos sel" data-capa="navidad" data-src="img/fiestas/regalos_arbol.webp" width="503" height="160" alt=""></span></div><p class="sel" data-capa="navidad">Eguberri on. Que estos días os reúnan alrededor de una buena mesa.</p></div><div class="dedicatoria" data-capa="finano"><div class="orn"><svg viewBox="0 0 20 20" aria-hidden="true"><g fill="#c8a050"><polygon points="10.0,1.0 11.8,8.2 19.0,10.0 11.8,11.8 10.0,19.0 8.2,11.8 1.0,10.0 8.2,8.2"/></g><g fill="#e6cf95"><polygon points="13.5,6.5 11.8,10.0 13.5,13.5 10.0,11.8 6.5,13.5 8.2,10.0 6.5,6.5 10.0,8.2"/></g></svg></div><div class="motivo"><div class="postal"><img data-src="img/fiestas/copas_postal.webp" width="520" height="650" alt="Dos copas de cava brindando bajo fuegos artificiales"><div class="anio"><small>Urte berri on</small>Feliz <span id="anioNuevo">2027</span></div></div></div><p>Feliz salida y entrada de año. Urte berri on!</p></div><div class="dedicatoria" data-capa="reyes"><div class="orn"><svg viewBox="0 0 20 20" aria-hidden="true"><g fill="#c8a050"><polygon points="10.0,1.0 11.8,8.2 19.0,10.0 11.8,11.8 10.0,19.0 8.2,11.8 1.0,10.0 8.2,8.2"/></g><g fill="#e6cf95"><polygon points="13.5,6.5 11.8,10.0 13.5,13.5 10.0,11.8 6.5,13.5 8.2,10.0 6.5,6.5 10.0,8.2"/></g></svg></div><div class="motivo"><svg class="reyes" viewBox="0 0 760 330" aria-hidden="true">
+<div class="dedicatoria arbol-normal" data-capa="arbol"><div class="motivo"><span class="arbol-wrap"><img class="arboln" data-src="img/fiestas/arbol_sinregalos.webp" width="526" height="600" alt=""><img class="regalos sel" data-capa="navidad" data-src="img/fiestas/regalos_arbol.webp" width="503" height="160" alt=""></span></div><p class="sel" data-capa="navidad">Eguberri on. Que estos días os reúnan alrededor de una buena mesa.</p></div><div class="dedicatoria" data-capa="finano"><div class="orn"><svg viewBox="0 0 20 20" aria-hidden="true"><g fill="#c8a050"><polygon points="10.0,1.0 11.8,8.2 19.0,10.0 11.8,11.8 10.0,19.0 8.2,11.8 1.0,10.0 8.2,8.2"/></g><g fill="#e6cf95"><polygon points="13.5,6.5 11.8,10.0 13.5,13.5 10.0,11.8 6.5,13.5 8.2,10.0 6.5,6.5 10.0,8.2"/></g></svg></div><div class="motivo"><div class="postal"><img data-src="img/fiestas/copas_postal.webp" width="520" height="780" alt="Dos copas de cava brindando bajo fuegos artificiales"><div class="anio"><small>Urte berri on</small>Feliz <span id="anioNuevo">2027</span></div></div></div><p>Feliz salida y entrada de año. Urte berri on!</p></div><div class="dedicatoria" data-capa="reyes"><div class="orn"><svg viewBox="0 0 20 20" aria-hidden="true"><g fill="#c8a050"><polygon points="10.0,1.0 11.8,8.2 19.0,10.0 11.8,11.8 10.0,19.0 8.2,11.8 1.0,10.0 8.2,8.2"/></g><g fill="#e6cf95"><polygon points="13.5,6.5 11.8,10.0 13.5,13.5 10.0,11.8 6.5,13.5 8.2,10.0 6.5,6.5 10.0,8.2"/></g></svg></div><div class="motivo"><svg class="reyes" viewBox="0 0 760 330" aria-hidden="true">
 <defs><linearGradient id="fadeb" x1="0" x2="1"><stop offset=".9" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>
 <mask id="mb"><rect width="760" height="330" fill="url(#fadeb)"/></mask></defs>
 <image data-href="img/fiestas/estrella.webp" x="596" y="0" width="112" height="159"/>
@@ -324,7 +326,7 @@ html{overflow-x:clip}
 <section class="cols">
 <div class="col"><span class="mini mini-estrella" data-capa="base" aria-hidden="true"><svg viewBox="0 0 40 48"><line x1="20" y1="0" x2="20" y2="10" stroke="#c8a050" stroke-width="1"/><image data-href="img/fiestas/estrella_verde.webp" x="0" y="9" width="40" height="39"/></svg></span><span class="mini mini-regalo" data-capa="reyes" aria-hidden="true"><img data-src="img/fiestas/regalo_rojo.webp" alt="" style="aspect-ratio:240/272"></span><h2>El txoko</h2><p>Un espacio gastronómico y social fundado en Bilbao en 1976, donde la tradición y la convivencia forman parte de la esencia: respeto por las costumbres y amor por la buena mesa.</p></div>
 <div class="col"><span class="mini mini-lazo" data-capa="base" aria-hidden="true"><svg viewBox="0 0 40 55"><image data-href="img/fiestas/lazo.webp" x="0" y="0" width="40" height="55"/></svg></span><span class="mini mini-regalo" data-capa="reyes" aria-hidden="true"><img data-src="img/fiestas/regalo_oro.webp" alt="" style="aspect-ratio:240/263"></span><h2>Los socios</h2><p>Veintidós socios que comparten la pasión por la cocina y el valor de disfrutar juntos. Cada reserva es una ocasión para reunirse alrededor del fuego y de las recetas que forman la memoria del txoko.</p></div>
-<div class="col"><span class="mini mini-campanas" data-capa="base" aria-hidden="true"><svg viewBox="0 0 48 40"><line x1="22" y1="0" x2="22" y2="8" stroke="#c8a050" stroke-width="1"/><image data-href="img/fiestas/campanas.webp" x="0" y="7" width="48" height="31"/></svg></span><span class="mini mini-regalo" data-capa="reyes" aria-hidden="true"><img data-src="img/fiestas/regalo_oro2.webp" alt="" style="aspect-ratio:240/273"></span><h2><span>50</span> años</h2><p>En 2026 celebramos medio siglo. Generaciones de socios han compartido mesa, cocina y amistad; un aniversario que honra el pasado y mira con ilusión a los próximos cincuenta.</p></div>
+<div class="col"><span class="mini mini-campanas" data-capa="base" aria-hidden="true"><svg viewBox="0 0 48 42"><line x1="22" y1="0" x2="22" y2="8" stroke="#c8a050" stroke-width="1"/><image data-href="img/fiestas/campanas.webp" x="0" y="6" width="48" height="34"/></svg></span><span class="mini mini-regalo" data-capa="reyes" aria-hidden="true"><img data-src="img/fiestas/regalo_oro2.webp" alt="" style="aspect-ratio:240/273"></span><h2><span>50</span> años</h2><p>En 2026 celebramos medio siglo. Generaciones de socios han compartido mesa, cocina y amistad; un aniversario que honra el pasado y mira con ilusión a los próximos cincuenta.</p></div>
 </section>
 <section class="lugar" id="lugar" aria-label="Dónde estamos">
 <div class="mapa-caja">
@@ -732,7 +734,7 @@ document.querySelectorAll('img[data-fachada="1"]').forEach(function(i){ i.src = 
   function hidratar(el){ /* carga perezosa: solo se piden las imágenes que se van a ver */
     if(getComputedStyle(el).display==='none')return;
     var lista=[el].concat([].slice.call(el.querySelectorAll('[data-src],[data-href]')));
-    lista.forEach(function(e){ if(e!==el&&getComputedStyle(e).display==='none')return; if(e.dataset&&e.dataset.src&&!e.getAttribute('src')){e.addEventListener('load',function(){colocar();},{once:true}); e.setAttribute('src',e.dataset.src);} if(e.dataset&&e.dataset.href&&!e.getAttribute('href')){e.setAttribute('href',e.dataset.href);} });
+    lista.forEach(function(e){ if(e!==el&&getComputedStyle(e).display==='none')return; if(e.dataset&&e.dataset.src&&!e.getAttribute('src')){e.addEventListener('load',function(){esquinas();},{once:true}); e.setAttribute('src',e.dataset.src);} if(e.dataset&&e.dataset.href&&!e.getAttribute('href')){e.setAttribute('href',e.dataset.href);} });
   }
   /* caja(): geometría de maquetación sin transforms, para no medir la cabecera mientras dura su animación de entrada (translateY 12 px) */
   function caja(el){ var x=0,y=0,e=el; while(e){ x+=e.offsetLeft; y+=e.offsetTop; e=e.offsetParent; } var w=el.offsetWidth,h=el.offsetHeight; x-=window.scrollX; y-=window.scrollY; return {left:x,top:y,right:x+w,bottom:y+h,width:w,height:h}; }
@@ -747,7 +749,7 @@ document.querySelectorAll('img[data-fachada="1"]').forEach(function(i){ i.src = 
       if(on&&!el.matches('.esquina,.bola-nieve,.adorno-mu,.guirnalda'))hidratar(el); /* estas las enciende y carga esquinas() solo si caben */
     });
     if(base==='1'){ if(!bandaEl.dataset.textoBase)bandaEl.dataset.textoBase=bandaEl.textContent; bandaEl.classList.add('festivo'); var t=textos[capa]; bandaEl.textContent=document.body.classList.contains('movil')?(capa==='ninguna'?t.split(' · ')[0]:t.split(' · ')[1]):t; /* móvil: una sola línea; los días especiales, la parte en castellano */ }
-    colocar();
+    esquinas();
   }
   /* Esquinas: guirnalda, trío de bolas y velas en el margen izquierdo, solo cuando el margen es generoso */
   function esquinas(){
@@ -763,7 +765,7 @@ document.querySelectorAll('img[data-fachada="1"]').forEach(function(i){ i.src = 
     var bn=document.querySelector('.bola-nieve'), regla=document.querySelector('.regla');
     if(bn&&regla){ var okb=on&&margen>=150; bn.classList.toggle('on',okb); if(okb)hidratar(bn);
       if(okb){ var col=document.querySelector('.cols .col'), rr=caja(col||regla), techoB=(izq&&izq.classList.contains('on'))?caja(izq).bottom+22:hr.top+20;
-        var RA=700/566, wb=Math.min(320, margen-12, (rr.top-techoB)*RA), hb=wb/RA;
+        var RA=640/518, wb=Math.min(320, margen-12, (rr.top-techoB)*RA), hb=wb/RA;
         if(wb<130){bn.classList.remove('on');} else { bn.style.height=hb+'px'; bn.style.width=wb+'px'; bn.style.left=((margen-wb)/2)+'px'; bn.style.top=(rr.top+window.scrollY-hb+6)+'px'; } } }
   }
   /* Dedicatoria lateral: si hay sitio a la derecha del texto de la cabecera, el motivo de la festividad va ahí, centrado en vertical */
@@ -775,7 +777,7 @@ document.querySelectorAll('img[data-fachada="1"]').forEach(function(i){ i.src = 
     [ht.querySelector('.kicker'),ht.querySelector('.titulo'),ht.querySelector('.subtitulo')].forEach(function(e){if(!e)return;var cs=getComputedStyle(e);ctx.font=cs.fontStyle+' '+cs.fontWeight+' '+cs.fontSize+' '+cs.fontFamily;var t=(e.textContent||'').trim();var w=ctx.measureText(t).width+(parseFloat(cs.letterSpacing)||0)*Math.max(0,t.length-1);if(w>mx)mx=w;});
     var btn=ht.querySelector('.hero-btn'); if(btn){var bw=btn.getBoundingClientRect().width; if(bw>mx)mx=bw;}
     var hr=caja(hero), tr=caja(ht);
-    var fin=window.innerWidth-24, zona=fin-(tr.left+mx+40), estrecha=zona<230;
+    var fin=window.innerWidth-24, zona=fin-(tr.left+mx+40), estrecha=zona<230; if(estrecha)fin=window.innerWidth-12;
     if(estrecha){zona=fin-(tr.left+mx+18);} /* pantallas de 1024-1300: menos holgura y motivo más pequeño antes que bajarlo bajo la cabecera */
     if(zona<140)return;
     var ini=fin-zona, w=Math.min(zona-12, 560), x=ini+(zona-w)/2;
@@ -802,10 +804,9 @@ document.querySelectorAll('img[data-fachada="1"]').forEach(function(i){ i.src = 
     ded.style.top=(top-pr.top)+'px';
 
   }
-  function colocar(){esquinas();}
-  var _t; window.addEventListener('resize',function(){clearTimeout(_t);_t=setTimeout(colocar,120)});
-  var heroEl=document.querySelector('.hero'); if(heroEl)heroEl.addEventListener('animationend',colocar,{once:true});
-  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(colocar);
+  var _t; window.addEventListener('resize',function(){clearTimeout(_t);_t=setTimeout(esquinas,120)});
+  var heroEl=document.querySelector('.hero'); if(heroEl)heroEl.addEventListener('animationend',esquinas,{once:true});
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(esquinas);
   var an=document.getElementById('anioNuevo'); if(an){an.textContent=ahora.getMonth()===11? ahora.getFullYear()+1 : ahora.getFullYear();}
   aplicar();
 })();

@@ -1,6 +1,6 @@
 # Adornos de temporada de la home · www.nerbitarte.com
 
-Versión v29 · 06/12/2026
+Versión v30 · 06/12/2026
 
 Repositorio GitHub Pages `txokonerbitarte-lab/reservas-nerbitarte`. La home es un único `index.html` estático;
 los adornos navideños van dentro de él (bloque CSS "TEMPORADAS", HTML de las capas y un `<script>` al final)
@@ -49,6 +49,15 @@ En el `<script>` final de `index.html`:
 - `textos={navidad:…, finano:…, reyes:…, ninguna:…}` son los saludos de la franja granate.
 - Los mensajes largos están en el HTML, en los bloques `<div class="dedicatoria …">`.
 
-Pantallas: en escritorio el motivo va a la derecha del título si hay sitio (desde 1024 px); el trío de bolas y las velas
+Pantallas: en escritorio el motivo va a la derecha del título si hay sitio a su derecha (en la práctica desde unos 1024 px; la decisión es por espacio, no por anchura); el trío de bolas y las velas
 solo aparecen si el margen izquierdo es generoso (≥170 px / ≥150 px). En móvil (userAgent iPhone/Android) se usa una
 versión reducida: guirnalda de 42 px, bolas pequeñas, miniaturas y el bloque festivo centrado bajo la cabecera.
+
+## Comprobaciones tras cada despliegue
+
+1. `https://www.nerbitarte.com/?temporada=navidad` muestra el árbol con los regalos al pie y el mensaje; `?temporada=reyes`, la caravana y los tres regalos sobre las columnas.
+2. `https://www.nerbitarte.com/?temporada=off` no descarga nada de `img/fiestas/` (pestaña Red de las herramientas del navegador, filtrar por "fiestas").
+3. `https://www.nerbitarte.com/CREDITS.md` abre y muestra la columna "Id · URL"; `https://www.nerbitarte.com/README_fiestas.md` abre.
+4. En un móvil real, la franja granate muestra el saludo en una sola línea y el árbol no cambia de sitio entre `?temporada=normal` y `?temporada=navidad`.
+
+Licencia de las imágenes: Pixabay Content License (https://pixabay.com/service/license-summary/); detalle por pieza en `CREDITS.md`.
