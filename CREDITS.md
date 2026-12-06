@@ -1,6 +1,6 @@
 # Créditos de las imágenes de temporada · www.nerbitarte.com
 
-Versión v33 · 06/12/2026
+Versión v34 · 06/12/2026
 
 Carpeta `img/fiestas/`. Todas proceden de Pixabay (Pixabay Content License, https://pixabay.com/service/license-summary/ : uso libre, sin atribución obligatoria,
 modificación permitida) salvo que se indique otra cosa. Se han recortado, reducido a WebP y, en su caso, recoloreado.
@@ -14,7 +14,7 @@ Las URL son las páginas de origen en Pixabay; donde no se conservó el id de de
 | bola_estrellas.webp, bola_espiral.webp, bola_copos_fila.webp | Tres bolas rojas con filete de oro, de la misma serie (vector) | roszie | 7431330 · https://pixabay.com/es/vectors/id-7431330/ ("christmas") | Miniaturas de las columnas "El txoko", "Los socios" y "50 años" |
 | arbol_sinregalos.webp | Árbol de Navidad decorado | darkmoon_art | 6693314 · https://pixabay.com/es/illustrations/%C3%A1rbol-de-navidad-adornos-de-navidad-6693314/ | Columna derecha, toda la temporada |
 | regalos_arbol.webp | Regalos y falda roja al pie del árbol (recortados del árbol con regalos, IA) | fazlerabbi64410 | 9270281 · https://pixabay.com/es/illustrations/ai-generado-navidad-estrellas-9270281/ | Capa sobre la base del árbol, 24 y 25 de diciembre |
-| copas_brindis.webp | Dos copas de cava brindando, sin lazos (vector rasterizado a 400 px) | openclipart-vectors | 160866 · https://pixabay.com/es/vectors/id-160866/ ("champagne") | Brindis de Fin de año, 31 dic y 1 ene |
+| copas_brindis.webp | Dos copas de cava brindando, sin lazos (vector rasterizado a 440 px; cava aclarado a dorado) | openclipart-vectors | 160866 · https://pixabay.com/es/vectors/id-160866/ ("champagne") | Brindis de Fin de año, 31 dic y 1 ene |
 | reyes_b.webp | Tres Reyes Magos a camello, silueta (recoloreada a tinta) | flutie8211 | 10587277 · https://pixabay.com/es/illustrations/tres-reyes-magos-los-reyes-magos-10587277/ | Columna derecha, 5 y 6 de enero |
 | estrella.webp | Estrella de Belén dorada con estela (reexportada a 170 px) | doktorkleinmusic | 10539400 · https://pixabay.com/es/illustrations/estrella-de-bel%C3%A9n-estrella-de-navidad-10539400/ | Sobre la caravana de Reyes |
 | regalo_rojo.webp | Regalo rojo con lazo dorado (recortado de la guirnalda) | jawadbey | 9253987 · https://pixabay.com/es/illustrations/navidad-cumplea%C3%B1os-colores-9253987/ | Columna "El txoko", 5 y 6 de enero |

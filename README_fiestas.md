@@ -1,6 +1,6 @@
 # Adornos de temporada de la home · www.nerbitarte.com
 
-Versión v33 · 06/12/2026
+Versión v34 · 06/12/2026
 
 Repositorio GitHub Pages `txokonerbitarte-lab/reservas-nerbitarte`. La home es un único `index.html` estático;
 los adornos navideños van dentro de él (bloque CSS "TEMPORADAS", HTML de las capas y un `<script>` al final)
@@ -27,9 +27,9 @@ GitHub Pages republica en uno o dos minutos. Comprobar con recarga forzada (Ctrl
 
 | Periodo | Capa | Qué se ve |
 |---|---|---|
-| 6 dic – 6 ene (inclusive) | base | Guirnalda bajo la franja granate, trío de bolas y vela de adviento en el margen izquierdo, miniaturas en las columnas, árbol a la derecha del título en escritorio y centrado bajo la cabecera en móvil. Franja: "Eguberri on · desde 1976" (móvil: "Eguberri on"). |
+| 6 dic – 6 ene (inclusive) | base | Guirnalda bajo la franja granate, trío de bolas y vela de adviento en el margen izquierdo, miniaturas en las columnas, árbol a la derecha del título en escritorio y centrado bajo la cabecera en móvil. Franja: "Eguberri on · desde 1976" (móvil: solo el saludo en euskera, también los días especiales). |
 | 24 y 25 dic | navidad | Mismo árbol + regalos al pie + mensaje. Franja: "Eguberri on · Feliz Navidad". |
-| 31 dic y 1 ene | finano | Brindis sobre el fondo crema (sin tarjeta): copas con tres destellos de oro, "Urte berri on" y el año en granate (se calcula solo; 2027 queda escrito en el HTML por si no hay JavaScript); debajo, el mensaje. |
+| 31 dic y 1 ene | finano | Brindis sobre el fondo crema (sin tarjeta): copas con tres destellos de oro y el año en granate (se calcula solo; 2027 queda escrito en el HTML por si no hay JavaScript); debajo, el mensaje. |
 | 5 y 6 ene | reyes | Silueta de los Reyes con la estrella de Belén; tres regalos sustituyen a las miniaturas. |
 | Resto del año | — | Nada: la home queda como siempre y no se descarga ninguna imagen de `img/fiestas/`. |
 
@@ -42,7 +42,7 @@ Ejemplo: `https://www.nerbitarte.com/?temporada=reyes`.
 
 ## Cambiar fechas o textos
 
-La decisión de temporada está en un `<script>` corto dentro de `<head>` (añade a `<html>` las clases `fiesta`, `capa-…` y `movil` antes del primer pintado); el motor que coloca las piezas está en el `<script>` final de `index.html` y lee esa decisión de `window.__fiesta`.
+La decisión de temporada está en un `<script>` corto dentro de `<head>`; la detección de móvil es la misma de la página (`body.movil`) y se reaplica al redimensionar (añade a `<html>` las clases `fiesta`, `capa-…` y `movil` antes del primer pintado); el motor que coloca las piezas está en el `<script>` final de `index.html` y lee esa decisión de `window.__fiesta`.
 
 En el `<script>` de `<head>`:
 
@@ -72,6 +72,6 @@ Licencia de las imágenes: Pixabay Content License (https://pixabay.com/service/
 
 ## Imágenes y caché
 
-Las imágenes se piden con un sufijo de versión (`velas.webp?v=33`). Si se sustituye una imagen conservando su nombre,
-hay que subir también un `index.html` con el número incrementado (`?v=34`); si no, Safari y otros navegadores pueden
+Las imágenes se piden con un sufijo de versión (`velas.webp?v=34`). Si se sustituye una imagen conservando su nombre,
+hay que subir también un `index.html` con el número incrementado (`?v=35`); si no, Safari y otros navegadores pueden
 seguir mostrando la copia antigua durante unos minutos (GitHub Pages envía `max-age=600`).
