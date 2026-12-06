@@ -225,11 +225,10 @@ html{overflow-x:clip}
 .dedicatoria.lado{position:absolute;z-index:6;padding:0;margin:0}
 .dedicatoria.lado .orn{margin-bottom:10px}
 .dedicatoria.lado .orn::before,.dedicatoria.lado .orn::after{width:clamp(28px,4vw,60px)}
-.dedicatoria.lado p{font-size:clamp(17px,1.25vw,23px);max-width:26ch}
+.dedicatoria.lado p{font-size:calc(clamp(17px,1.25vw,23px)*var(--texto-k,1));max-width:26ch}
 .dedicatoria.lado.estrecha p{font-size:15px;line-height:1.3}
 .dedicatoria.lado.estrecha .orn{margin-bottom:6px}
 .dedicatoria.lado.estrecha .motivo{margin-bottom:8px}
-.dedicatoria.lado .firma{font-size:11px;margin-top:10px}
 .dedicatoria.lado .motivo{margin-bottom:12px}
 .dedicatoria.lado .motivo .postal{width:min(100%,var(--postal-w,250px))}
 .dedicatoria.lado .motivo .reyes{width:100%}
@@ -246,6 +245,7 @@ html{overflow-x:clip}
 .movil .col .mini{right:4px;width:24px}
 /* árbol de toda la temporada; el 24 y 25 se añaden la capa de regalos y el mensaje sin mover el árbol */
 .arbol-normal{padding-bottom:22px}
+.banda span.festivo{color:#e6cf95}
 .arbol-wrap{position:relative;display:inline-block;line-height:0}
 .arbol-wrap .regalos{position:absolute;left:0;bottom:-10%;width:100%;height:auto;filter:drop-shadow(0 6px 8px rgba(0,0,0,.16))}
 .arbol-normal.con-regalos .arbol-wrap{margin-bottom:10%}
@@ -273,7 +273,6 @@ html{overflow-x:clip}
 .dedicatoria{display:none;text-align:center;padding:0 0 28px}
 .dedicatoria.on{display:block}
 .dedicatoria p{font-family:var(--serif);font-style:italic;font-size:clamp(20px,2.3vw,30px);line-height:1.35;color:var(--granate);max-width:30ch;margin:0 auto}
-.dedicatoria .firma{font-family:var(--sans);font-style:normal;font-size:12px;letter-spacing:.24em;color:var(--gris);margin-top:14px}
 .dedicatoria .orn{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:12px;color:var(--oro)}
 .dedicatoria .orn::before,.dedicatoria .orn::after{content:"";width:clamp(40px,8vw,120px);height:1px;background:linear-gradient(90deg,transparent,var(--oro))}
 .dedicatoria .orn::after{background:linear-gradient(90deg,var(--oro),transparent)}
@@ -281,12 +280,10 @@ html{overflow-x:clip}
 .dedicatoria .motivo{display:flex;justify-content:center;align-items:flex-end;margin:0 0 16px}
 .dedicatoria .motivo img,.dedicatoria .motivo svg{display:block}
 .motivo .reyes{width:min(100%,720px);height:auto;overflow:visible}
-@keyframes avanza{from{transform:translateX(-4%)}to{transform:translateX(4%)}}
 .movil .dedicatoria .motivo{margin-bottom:12px}
 .movil .motivo .arboln{height:160px}
 .movil .arbol-normal{padding-bottom:10px}
 .movil .arbol-wrap .regalos{filter:none}
-.movil .arbol-normal .orn.sel.on{display:none!important} /* en móvil el árbol no cambia de sitio el 24-25 */
 .movil .col .mini-regalo{width:44px;right:6px}
 .movil .motivo .postal{width:min(60vw,220px)}
 .movil .motivo .reyes{width:min(86vw,340px)}
@@ -318,7 +315,7 @@ html{overflow-x:clip}
 <span class="ayuda">Reservas, turnos de bodeguero y tu cuenta.</span>
 </div>
 </section>
-<div class="dedicatoria arbol-normal" data-capa="arbol" data-v="1"><div class="orn sel" data-capa="navidad" data-v="1"><svg viewBox="0 0 20 20" aria-hidden="true"><g fill="#c8a050"><polygon points="10.0,1.0 11.8,8.2 19.0,10.0 11.8,11.8 10.0,19.0 8.2,11.8 1.0,10.0 8.2,8.2"/></g><g fill="#e6cf95"><polygon points="13.5,6.5 11.8,10.0 13.5,13.5 10.0,11.8 6.5,13.5 8.2,10.0 6.5,6.5 10.0,8.2"/></g></svg></div><div class="motivo"><span class="arbol-wrap"><img class="arboln" data-src="img/fiestas/arbol_sinregalos.webp" width="526" height="600" alt=""><img class="regalos sel" data-capa="navidad" data-v="1" data-src="img/fiestas/regalos_arbol.webp" width="503" height="160" alt=""></span></div><p class="sel" data-capa="navidad" data-v="1">Eguberri on. Que estos días os reúnan alrededor de una buena mesa.</p></div><div class="dedicatoria" data-capa="finano" data-v="1"><div class="orn"><svg viewBox="0 0 20 20" aria-hidden="true"><g fill="#c8a050"><polygon points="10.0,1.0 11.8,8.2 19.0,10.0 11.8,11.8 10.0,19.0 8.2,11.8 1.0,10.0 8.2,8.2"/></g><g fill="#e6cf95"><polygon points="13.5,6.5 11.8,10.0 13.5,13.5 10.0,11.8 6.5,13.5 8.2,10.0 6.5,6.5 10.0,8.2"/></g></svg></div><div class="motivo"><div class="postal" aria-hidden="true"><img data-src="img/fiestas/copas_postal.webp" width="520" height="650" alt=""><div class="anio"><small>Urte berri on</small>Feliz <span id="anioNuevo">2027</span></div></div></div><p>Feliz salida y entrada de año. Urte berri on!</p></div><div class="dedicatoria" data-capa="reyes" data-v="1"><div class="orn"><svg viewBox="0 0 20 20" aria-hidden="true"><g fill="#c8a050"><polygon points="10.0,1.0 11.8,8.2 19.0,10.0 11.8,11.8 10.0,19.0 8.2,11.8 1.0,10.0 8.2,8.2"/></g><g fill="#e6cf95"><polygon points="13.5,6.5 11.8,10.0 13.5,13.5 10.0,11.8 6.5,13.5 8.2,10.0 6.5,6.5 10.0,8.2"/></g></svg></div><div class="motivo"><svg class="reyes" viewBox="0 0 760 330" aria-hidden="true">
+<div class="dedicatoria arbol-normal" data-capa="arbol" data-v="1"><div class="motivo"><span class="arbol-wrap"><img class="arboln" data-src="img/fiestas/arbol_sinregalos.webp" width="526" height="600" alt=""><img class="regalos sel" data-capa="navidad" data-v="1" data-src="img/fiestas/regalos_arbol.webp" width="503" height="160" alt=""></span></div><p class="sel" data-capa="navidad" data-v="1">Eguberri on. Que estos días os reúnan alrededor de una buena mesa.</p></div><div class="dedicatoria" data-capa="finano" data-v="1"><div class="orn"><svg viewBox="0 0 20 20" aria-hidden="true"><g fill="#c8a050"><polygon points="10.0,1.0 11.8,8.2 19.0,10.0 11.8,11.8 10.0,19.0 8.2,11.8 1.0,10.0 8.2,8.2"/></g><g fill="#e6cf95"><polygon points="13.5,6.5 11.8,10.0 13.5,13.5 10.0,11.8 6.5,13.5 8.2,10.0 6.5,6.5 10.0,8.2"/></g></svg></div><div class="motivo"><div class="postal" aria-hidden="true"><img data-src="img/fiestas/copas_postal.webp" width="520" height="650" alt=""><div class="anio"><small>Urte berri on</small>Feliz <span id="anioNuevo">2027</span></div></div></div><p>Feliz salida y entrada de año. Urte berri on!</p></div><div class="dedicatoria" data-capa="reyes" data-v="1"><div class="orn"><svg viewBox="0 0 20 20" aria-hidden="true"><g fill="#c8a050"><polygon points="10.0,1.0 11.8,8.2 19.0,10.0 11.8,11.8 10.0,19.0 8.2,11.8 1.0,10.0 8.2,8.2"/></g><g fill="#e6cf95"><polygon points="13.5,6.5 11.8,10.0 13.5,13.5 10.0,11.8 6.5,13.5 8.2,10.0 6.5,6.5 10.0,8.2"/></g></svg></div><div class="motivo"><svg class="reyes" viewBox="0 0 760 330" aria-hidden="true">
 <defs><linearGradient id="fadeb" x1="0" x2="1"><stop offset=".9" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>
 <mask id="mb"><rect width="760" height="330" fill="url(#fadeb)"/></mask></defs>
 <image data-href="img/fiestas/estrella.webp" x="596" y="0" width="112" height="159"/>
@@ -744,26 +741,22 @@ document.querySelectorAll('img[data-fachada="1"]').forEach(function(i){ i.src = 
       if(el.dataset.capa==='arbol')on=base==='1'&&(capa==='ninguna'||capa==='navidad');
       if(el.classList.contains('arbol-normal'))el.classList.toggle('con-regalos',capa==='navidad');
       if(el.classList.contains('mini')&&el.dataset.capa==='base'&&capa==='reyes')on=false;
-      el.classList.toggle('on',on); if(on)hidratar(el);
+      el.classList.toggle('on',on);
+      if(on&&!el.matches('.esquina,.bola-nieve,.adorno-mu,.guirnalda'))hidratar(el); /* estas las enciende y carga esquinas() solo si caben */
     });
-    if(base==='1'){ if(!bandaEl.dataset.textoBase)bandaEl.dataset.textoBase=bandaEl.textContent; var t=textos[capa]; bandaEl.textContent=document.body.classList.contains('movil')?t.split(' · ')[0]:t; }
+    if(base==='1'){ if(!bandaEl.dataset.textoBase)bandaEl.dataset.textoBase=bandaEl.textContent; bandaEl.classList.add('festivo'); var t=textos[capa]; bandaEl.textContent=document.body.classList.contains('movil')?t.split(' · ')[0]:t; }
     colocar();
   }
-  function colocar(){}
-  /* Esquinas: muérdago y bola colgando de la franja granate en los márgenes laterales, solo cuando el margen es generoso */
+  /* Esquinas: guirnalda, trío de bolas y velas en el margen izquierdo, solo cuando el margen es generoso */
   function esquinas(){
     lado();
     var banda=document.querySelector('.banda'), hero=document.querySelector('.hero'); if(!banda||!hero)return;
-    var izq=document.querySelector('.esquina.izq'), der=document.querySelector('.esquina.der');
+    var izq=document.querySelector('.esquina.izq');
     var movil=document.body.classList.contains('movil'), on=(base==='1')&&!movil;
     var hr=hero.getBoundingClientRect(), margen=Math.min(hr.left, window.innerWidth-hr.right), top=banda.getBoundingClientRect().bottom+window.scrollY;
     var gu=document.querySelector('.guirnalda'); if(gu){ gu.classList.toggle('on',base==='1'); if(base==='1')hidratar(gu); gu.style.top=(top-6)+'px'; if(base==='1')top+=gu.getBoundingClientRect().height*0.5; }
     var w=Math.max(120, Math.min(200, margen*0.7));
-    [izq,der].forEach(function(el,i){ if(!el)return;
-      var ok=on&&margen>=170; el.classList.toggle('on',ok); if(!ok)return; hidratar(el);
-      el.style.width=w+'px'; el.style.top=top+'px';
-      var x=(margen-w)/2; if(i===0){el.style.left=x+'px';el.style.right='auto'}else{el.style.right=x+'px';el.style.left='auto'}
-    });
+    if(izq){ var ok=on&&margen>=170; izq.classList.toggle('on',ok); if(ok){ hidratar(izq); izq.style.width=w+'px'; izq.style.top=top+'px'; izq.style.left=((margen-w)/2)+'px'; } }
     var mu=document.querySelector('.adorno-mu'); if(mu){mu.classList.toggle('on',(base==='1')&&movil); if(mu.classList.contains('on'))hidratar(mu);}
     var bn=document.querySelector('.bola-nieve'), regla=document.querySelector('.regla');
     if(bn&&regla){ var okb=on&&margen>=150; bn.classList.toggle('on',okb); if(okb)hidratar(bn);
@@ -791,22 +784,23 @@ document.querySelectorAll('img[data-fachada="1"]').forEach(function(i){ i.src = 
     /* el bloque se apoya en la parte baja de la cabecera: su base coincide con la base del texto de ayuda, sin salir de la primera pantalla */
     var gu=document.querySelector('.guirnalda.on'), techoD=(gu?gu.getBoundingClientRect().bottom:hr.top)+22;
     var esArbol=ded.classList.contains('arbol-normal'), baja=(ded.dataset.capa==='navidad'||ded.dataset.capa==='finano'||esArbol);
-    var base=baja?hr.bottom-14:Math.min(hr.bottom-16, tr.bottom+36), avail=base-techoD;
+    var base=baja?hr.bottom-(esArbol?24:14):Math.min(hr.bottom-16, tr.bottom+36), avail=base-techoD;
     ded.style.setProperty('--postal-w','250px');
     /* el árbol se mide siempre con la capa de regalos y el mensaje de Navidad (ocultos), para que el árbol quede en el mismo sitio toda la temporada */
     function medir(){ if(esArbol)ded.classList.add('medir','con-regalos'); var h=ded.getBoundingClientRect().height; if(esArbol){ded.classList.remove('medir'); ded.classList.toggle('con-regalos',capa==='navidad');} return h; }
-    var dh=medir();
-    if(dh>avail){ /* reducir el motivo (postal, árbol) hasta que el bloque quepa entre la guirnalda y la base */
-      var k=Math.max(.55, avail/dh);
+    var dh=medir(), k=1, vuelta=0;
+    while(dh>avail&&vuelta<4){ /* reducir motivo y, si no basta, el texto, hasta que el bloque quepa entre la guirnalda y la base */
+      var f=Math.max(.6, avail/dh); k*=f; vuelta++;
       ded.style.setProperty('--postal-w', Math.round(250*k)+'px');
-      ded.style.setProperty('--alto-motivo', Math.round(parseFloat(ded.style.getPropertyValue('--alto-motivo'))*k)+'px');
+      ded.style.setProperty('--alto-motivo', Math.round(parseFloat(ded.style.getPropertyValue('--alto-motivo'))*f)+'px');
+      if(vuelta>=2)ded.style.setProperty('--texto-k', Math.max(.8, k).toFixed(2));
       dh=medir();
     }
     var top=Math.max(techoD, base-dh);
     ded.style.top=(top-pr.top)+'px';
 
   }
-  var _c=colocar; colocar=function(){_c();esquinas();};
+  function colocar(){esquinas();}
   var _t; window.addEventListener('resize',function(){clearTimeout(_t);_t=setTimeout(colocar,120)});
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(colocar);
   var an=document.getElementById('anioNuevo'); if(an){an.textContent=ahora.getMonth()===11? ahora.getFullYear()+1 : ahora.getFullYear();}
