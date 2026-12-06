@@ -1,14 +1,25 @@
 # Adornos de temporada de la home · www.nerbitarte.com
 
+Versión v29 · 06/12/2026
+
 Repositorio GitHub Pages `txokonerbitarte-lab/reservas-nerbitarte`. La home es un único `index.html` estático;
 los adornos navideños van dentro de él (bloque CSS "TEMPORADAS", HTML de las capas y un `<script>` al final)
 y las imágenes en `img/fiestas/` (WebP con fondo transparente, créditos en `CREDITS.md`).
 
 ## Qué se sube y en qué orden
 
-1. `img/fiestas/` completa (15 ficheros) y `CREDITS.md` → "Add file → Upload files" arrastrando la carpeta `img`.
-2. `index.html` en la raíz (sustituye al anterior) → "Add file → Upload files".
-3. Borrar a mano cualquier webp de `img/fiestas/` que ya no aparezca en `CREDITS.md` (los uploads no borran).
+Todo va a la **raíz** del repositorio salvo las imágenes. El zip de entrega trae exactamente esta estructura:
+
+```
+index.html            → raíz (sustituye al anterior)
+CREDITS.md            → raíz
+README_fiestas.md     → raíz (este fichero)
+img/fiestas/*.webp    → carpeta img/fiestas/ (15 ficheros)
+```
+
+Pasos en GitHub (web): en la raíz del repo, "Add file → Upload files"; arrastra de una vez `index.html`, `CREDITS.md`,
+`README_fiestas.md` y la carpeta `img` completa; "Commit changes". No subas los .md dentro de `img/`.
+Si alguna imagen deja de usarse, bórrala a mano (menú `···` → Delete file): los uploads no borran nada.
 
 GitHub Pages republica en uno o dos minutos. Comprobar con recarga forzada (Ctrl+F5 / Cmd+Mayús+R).
 
