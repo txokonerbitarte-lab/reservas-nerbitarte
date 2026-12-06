@@ -1,6 +1,6 @@
 # Adornos de temporada de la home · www.nerbitarte.com
 
-Versión v35 · 06/12/2026
+Versión v36 · 06/12/2026
 
 Repositorio GitHub Pages `txokonerbitarte-lab/reservas-nerbitarte`. La home es un único `index.html` estático;
 los adornos navideños van dentro de él (bloque CSS "TEMPORADAS", HTML de las capas y un `<script>` al final)
@@ -77,6 +77,6 @@ Licencia de las imágenes: Pixabay Content License (https://pixabay.com/service/
 
 ## Imágenes y caché
 
-Las imágenes se piden con un sufijo de versión (`velas.webp?v=35`). Si se sustituye una imagen conservando su nombre,
+Las imágenes se piden con un sufijo de versión (`velas.webp?v=36`). Si se sustituye una imagen conservando su nombre,
 hay que subir también un `index.html` con el número incrementado (`?v=36`); si no, Safari y otros navegadores pueden
 seguir mostrando la copia antigua durante unos minutos (GitHub Pages envía `max-age=600`).
