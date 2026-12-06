@@ -226,9 +226,12 @@ html{overflow-x:clip}
 .dedicatoria.lado .orn{margin-bottom:10px}
 .dedicatoria.lado .orn::before,.dedicatoria.lado .orn::after{width:clamp(28px,4vw,60px)}
 .dedicatoria.lado p{font-size:clamp(17px,1.25vw,23px);max-width:26ch}
+.dedicatoria.lado.estrecha p{font-size:15px;line-height:1.3}
+.dedicatoria.lado.estrecha .orn{margin-bottom:6px}
+.dedicatoria.lado.estrecha .motivo{margin-bottom:8px}
 .dedicatoria.lado .firma{font-size:11px;margin-top:10px}
 .dedicatoria.lado .motivo{margin-bottom:12px}
-.dedicatoria.lado .dedicatoria.lado .motivo .postal{width:min(100%,var(--postal-w,250px))}
+.dedicatoria.lado .motivo .postal{width:min(100%,var(--postal-w,250px))}
 .dedicatoria.lado .motivo .reyes{width:100%}
 /* miniaturas en las columnas: una bola pequeña colgando de la regla, en el extremo derecho */
 .cols .col{position:relative}
@@ -241,15 +244,22 @@ html{overflow-x:clip}
 .col:nth-child(2) .mini.on{animation-delay:-3s}.col:nth-child(3) .mini.on{animation-delay:-6s}
 .col .mini svg{width:100%;height:auto;display:block;overflow:visible;filter:drop-shadow(0 3px 4px rgba(0,0,0,.14))}
 .movil .col .mini{right:4px;width:24px}
-/* árbol de los días normales de la temporada */
+/* árbol de toda la temporada; el 24 y 25 se añaden la capa de regalos y el mensaje sin mover el árbol */
 .arbol-normal{padding-bottom:22px}
+.arbol-wrap{position:relative;display:inline-block;line-height:0}
+.arbol-wrap .regalos{position:absolute;left:0;bottom:-10%;width:100%;height:auto;filter:drop-shadow(0 6px 8px rgba(0,0,0,.16))}
+.arbol-normal.con-regalos .arbol-wrap{margin-bottom:10%}
+.dedicatoria .sel{display:none!important}
+.dedicatoria .orn.sel.on{display:flex!important}
+.dedicatoria p.sel.on,.dedicatoria img.sel.on{display:block!important}
+.dedicatoria.medir .sel{display:block!important;visibility:hidden}.dedicatoria.medir .orn.sel{display:flex!important}
 .motivo .arboln{height:clamp(200px,24vw,300px);width:auto}
 .dedicatoria.lado .motivo .arboln{height:var(--alto-motivo,260px)}
 /* guirnalda de abeto bajo la franja granate, a todo lo ancho (mosaico sin costuras) */
 .guirnalda{position:absolute;left:0;right:0;height:72px;pointer-events:none;z-index:6;display:none;background:url(img/fiestas/guirnalda_tile.webp) center top/auto 100% repeat-x;filter:drop-shadow(0 6px 8px rgba(0,0,0,.18))}
 .guirnalda.on{display:block}
 .movil .guirnalda{height:42px}
-/* bola de nieve: posada sobre la regla dorada, en el margen izquierdo bajo las bolas */
+/* velas de adviento: posadas sobre la regla dorada, en el margen izquierdo bajo las bolas (clase heredada .bola-nieve) */
 .bola-nieve{position:absolute;pointer-events:none;z-index:5;display:none}
 .bola-nieve.on{display:block}
 .bola-nieve img{display:block;height:100%;width:auto;filter:drop-shadow(0 10px 14px rgba(0,0,0,.18))}
@@ -275,6 +285,9 @@ html{overflow-x:clip}
 .movil .dedicatoria .motivo{margin-bottom:12px}
 .movil .motivo .arboln{height:160px}
 .movil .arbol-normal{padding-bottom:10px}
+.movil .arbol-wrap .regalos{filter:none}
+.movil .arbol-normal .orn.sel.on{display:none!important} /* en móvil el árbol no cambia de sitio el 24-25 */
+.movil .col .mini-regalo{width:44px;right:6px}
 .movil .motivo .postal{width:min(60vw,220px)}
 .movil .motivo .reyes{width:min(86vw,340px)}
 @media (prefers-reduced-motion:reduce){.esquina.on,.adorno-mu.on,.col .mini.on{animation:none}}
@@ -286,9 +299,9 @@ html{overflow-x:clip}
 <image data-href="img/fiestas/bola_oro.webp" x="87" y="58" width="170" height="196"/>
 <image data-href="img/fiestas/bola_blanca.webp" x="203" y="242" width="130" height="150"/>
 <image data-href="img/fiestas/bola_blanca.webp" x="12" y="180" width="116" height="134"/>
-</svg></div><div class="guirnalda" data-capa="base" data-v="1" aria-hidden="true"></div><div class="bola-nieve" data-capa="base" data-v="1" aria-hidden="true"><img data-src="img/fiestas/bandeja.webp" alt=""></div><div class="banda"><span>TXOKO NERBITARTE · BILBAO</span><span>desde 1976</span></div>
+</svg></div><div class="guirnalda" data-capa="base" data-v="1" aria-hidden="true"></div><div class="bola-nieve" data-capa="base" data-v="1" aria-hidden="true"><img data-src="img/fiestas/velas.webp" width="700" height="566" alt=""></div><div class="banda"><span>TXOKO NERBITARTE · BILBAO</span><span>desde 1976</span></div>
 <div class="marco">
-<!-- Adornos de temporada: bolas doradas (lumixdesigner, Pixabay), bola dorada de lunares (satheeshsankaran, Pixabay), estrella de Belén (doktorkleinmusic, Pixabay), copas de brindis (fotografía Pixabay, año retocado), regalo (mim326, Pixabay), tres Reyes a camello (OpenClipart-Vectors, Pixabay / flutie8211, Pixabay), árbol de cinta dorada (OpenClipart-Vectors, Pixabay). Licencia de contenido de Pixabay. Brindis sobre Bilbao: dibujo propio. Ver CREDITS.md en el repositorio. -->
+<!-- Adornos de temporada (licencia de contenido de Pixabay; autores y enlaces en CREDITS.md): bolas (lumixdesigner), guirnalda (jawadbey), velas de adviento (Myriams-Fotos), estrella verde (guvo59), campanas y lazo, arbol (darkmoon), regalos al pie del arbol (fazlerabbi), postal de fin de ano (fotografia propia), Reyes Magos (flutie8211), estrella de Belen (doktorkleinmusic), regalos de Reyes (tatiana7744, marijakes, darkmoon). -->
 <section class="hero">
 <div class="adorno-mu" data-capa="base" data-v="1" aria-hidden="true"><svg class="trio" viewBox="0 0 330 410" aria-hidden="true">
 <g stroke="#c8a050" stroke-width="1.3"><line x1="70" y1="0" x2="70" y2="186"/><line x1="172" y1="0" x2="172" y2="64"/><line x1="268" y1="0" x2="268" y2="248"/></g>
@@ -305,7 +318,7 @@ html{overflow-x:clip}
 <span class="ayuda">Reservas, turnos de bodeguero y tu cuenta.</span>
 </div>
 </section>
-<div class="dedicatoria arbol-normal" data-capa="ninguna" data-v="1"><div class="motivo"><img class="arboln" data-src="img/fiestas/arbol_sinregalos.webp" width="526" height="600" alt=""></div></div><div class="dedicatoria" data-capa="navidad" data-v="1"><div class="orn"><svg viewBox="0 0 20 20" aria-hidden="true"><g fill="#c8a050"><polygon points="10.0,1.0 11.8,8.2 19.0,10.0 11.8,11.8 10.0,19.0 8.2,11.8 1.0,10.0 8.2,8.2"/></g><g fill="#e6cf95"><polygon points="13.5,6.5 11.8,10.0 13.5,13.5 10.0,11.8 6.5,13.5 8.2,10.0 6.5,6.5 10.0,8.2"/></g></svg></div><div class="motivo"><img class="arboln" data-src="img/fiestas/arbol_normal.webp" width="503" height="600" alt=""></div><p>Eguberri on. Que la Nochebuena os reúna alrededor de una buena mesa.</p></div><div class="dedicatoria" data-capa="finano" data-v="1"><div class="orn"><svg viewBox="0 0 20 20" aria-hidden="true"><g fill="#c8a050"><polygon points="10.0,1.0 11.8,8.2 19.0,10.0 11.8,11.8 10.0,19.0 8.2,11.8 1.0,10.0 8.2,8.2"/></g><g fill="#e6cf95"><polygon points="13.5,6.5 11.8,10.0 13.5,13.5 10.0,11.8 6.5,13.5 8.2,10.0 6.5,6.5 10.0,8.2"/></g></svg></div><div class="motivo"><div class="postal" aria-hidden="true"><img data-src="img/fiestas/copas_postal.webp" width="520" height="650" alt=""><div class="anio"><small>Urte berri on</small>Feliz <span id="anioNuevo">2027</span></div></div></div><p>Feliz salida y entrada de año. Urte berri on!</p></div><div class="dedicatoria" data-capa="reyes" data-v="1"><div class="orn"><svg viewBox="0 0 20 20" aria-hidden="true"><g fill="#c8a050"><polygon points="10.0,1.0 11.8,8.2 19.0,10.0 11.8,11.8 10.0,19.0 8.2,11.8 1.0,10.0 8.2,8.2"/></g><g fill="#e6cf95"><polygon points="13.5,6.5 11.8,10.0 13.5,13.5 10.0,11.8 6.5,13.5 8.2,10.0 6.5,6.5 10.0,8.2"/></g></svg></div><div class="motivo"><svg class="reyes" viewBox="0 0 760 330" aria-hidden="true">
+<div class="dedicatoria arbol-normal" data-capa="arbol" data-v="1"><div class="orn sel" data-capa="navidad" data-v="1"><svg viewBox="0 0 20 20" aria-hidden="true"><g fill="#c8a050"><polygon points="10.0,1.0 11.8,8.2 19.0,10.0 11.8,11.8 10.0,19.0 8.2,11.8 1.0,10.0 8.2,8.2"/></g><g fill="#e6cf95"><polygon points="13.5,6.5 11.8,10.0 13.5,13.5 10.0,11.8 6.5,13.5 8.2,10.0 6.5,6.5 10.0,8.2"/></g></svg></div><div class="motivo"><span class="arbol-wrap"><img class="arboln" data-src="img/fiestas/arbol_sinregalos.webp" width="526" height="600" alt=""><img class="regalos sel" data-capa="navidad" data-v="1" data-src="img/fiestas/regalos_arbol.webp" width="503" height="160" alt=""></span></div><p class="sel" data-capa="navidad" data-v="1">Eguberri on. Que estos días os reúnan alrededor de una buena mesa.</p></div><div class="dedicatoria" data-capa="finano" data-v="1"><div class="orn"><svg viewBox="0 0 20 20" aria-hidden="true"><g fill="#c8a050"><polygon points="10.0,1.0 11.8,8.2 19.0,10.0 11.8,11.8 10.0,19.0 8.2,11.8 1.0,10.0 8.2,8.2"/></g><g fill="#e6cf95"><polygon points="13.5,6.5 11.8,10.0 13.5,13.5 10.0,11.8 6.5,13.5 8.2,10.0 6.5,6.5 10.0,8.2"/></g></svg></div><div class="motivo"><div class="postal" aria-hidden="true"><img data-src="img/fiestas/copas_postal.webp" width="520" height="650" alt=""><div class="anio"><small>Urte berri on</small>Feliz <span id="anioNuevo">2027</span></div></div></div><p>Feliz salida y entrada de año. Urte berri on!</p></div><div class="dedicatoria" data-capa="reyes" data-v="1"><div class="orn"><svg viewBox="0 0 20 20" aria-hidden="true"><g fill="#c8a050"><polygon points="10.0,1.0 11.8,8.2 19.0,10.0 11.8,11.8 10.0,19.0 8.2,11.8 1.0,10.0 8.2,8.2"/></g><g fill="#e6cf95"><polygon points="13.5,6.5 11.8,10.0 13.5,13.5 10.0,11.8 6.5,13.5 8.2,10.0 6.5,6.5 10.0,8.2"/></g></svg></div><div class="motivo"><svg class="reyes" viewBox="0 0 760 330" aria-hidden="true">
 <defs><linearGradient id="fadeb" x1="0" x2="1"><stop offset=".9" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>
 <mask id="mb"><rect width="760" height="330" fill="url(#fadeb)"/></mask></defs>
 <image data-href="img/fiestas/estrella.webp" x="596" y="0" width="112" height="159"/>
@@ -722,13 +735,14 @@ document.querySelectorAll('img[data-fachada="1"]').forEach(function(i){ i.src = 
   function hidratar(el){ /* carga perezosa: solo se piden las imágenes que se van a ver */
     if(getComputedStyle(el).display==='none')return;
     var lista=[el].concat([].slice.call(el.querySelectorAll('[data-src],[data-href]')));
-    lista.forEach(function(e){ if(e.dataset&&e.dataset.src&&!e.getAttribute('src')){e.addEventListener('load',function(){colocar();},{once:true}); e.setAttribute('src',e.dataset.src);} if(e.dataset&&e.dataset.href&&!e.getAttribute('href')){e.setAttribute('href',e.dataset.href);} });
+    lista.forEach(function(e){ if(e!==el&&getComputedStyle(e).display==='none')return; if(e.dataset&&e.dataset.src&&!e.getAttribute('src')){e.addEventListener('load',function(){colocar();},{once:true}); e.setAttribute('src',e.dataset.src);} if(e.dataset&&e.dataset.href&&!e.getAttribute('href')){e.setAttribute('href',e.dataset.href);} });
   }
   var bandaEl=document.querySelector('.banda span:last-child');
   function aplicar(){
     document.querySelectorAll('[data-capa]').forEach(function(el){
       var on=(el.dataset.capa==='base')?(base==='1'):(el.dataset.capa===capa&&el.dataset.v===prop);
-      if(el.dataset.capa==='ninguna')on=on&&base==='1';
+      if(el.dataset.capa==='arbol')on=base==='1'&&(capa==='ninguna'||capa==='navidad');
+      if(el.classList.contains('arbol-normal'))el.classList.toggle('con-regalos',capa==='navidad');
       if(el.classList.contains('mini')&&el.dataset.capa==='base'&&capa==='reyes')on=false;
       el.classList.toggle('on',on); if(on)hidratar(el);
     });
@@ -754,7 +768,7 @@ document.querySelectorAll('img[data-fachada="1"]').forEach(function(i){ i.src = 
     var bn=document.querySelector('.bola-nieve'), regla=document.querySelector('.regla');
     if(bn&&regla){ var okb=on&&margen>=150; bn.classList.toggle('on',okb); if(okb)hidratar(bn);
       if(okb){ var col=document.querySelector('.cols .col'), rr=col?col.getBoundingClientRect():regla.getBoundingClientRect(), techoB=(izq&&izq.classList.contains('on'))?izq.getBoundingClientRect().bottom+22:hr.top+20;
-        var wb=Math.min(320, margen-12, (rr.top-techoB)*1.53), hb=wb/1.53;
+        var RA=700/566, wb=Math.min(320, margen-12, (rr.top-techoB)*RA), hb=wb/RA;
         if(wb<130){bn.classList.remove('on');} else { bn.style.height=hb+'px'; bn.style.width=wb+'px'; bn.style.left=((margen-wb)/2)+'px'; bn.style.top=(rr.top+window.scrollY-hb+6)+'px'; } } }
   }
   /* Dedicatoria lateral: si hay sitio a la derecha del texto de la cabecera, el motivo de la festividad va ahí, centrado en vertical */
@@ -766,24 +780,27 @@ document.querySelectorAll('img[data-fachada="1"]').forEach(function(i){ i.src = 
     [ht.querySelector('.kicker'),ht.querySelector('.titulo'),ht.querySelector('.subtitulo')].forEach(function(e){if(!e)return;var cs=getComputedStyle(e);ctx.font=cs.fontStyle+' '+cs.fontWeight+' '+cs.fontSize+' '+cs.fontFamily;var t=(e.textContent||'').trim();var w=ctx.measureText(t).width+(parseFloat(cs.letterSpacing)||0)*Math.max(0,t.length-1);if(w>mx)mx=w;});
     var btn=ht.querySelector('.hero-btn'); if(btn){var bw=btn.getBoundingClientRect().width; if(bw>mx)mx=bw;}
     var hr=hero.getBoundingClientRect(), tr=ht.getBoundingClientRect();
-    var ini=tr.left+mx+40, fin=window.innerWidth-24, zona=fin-ini;
-    if(zona<230)return;
-    var w=Math.min(zona-12, 560), x=ini+(zona-w)/2;
-    ded.classList.add('lado');
+    var fin=window.innerWidth-24, zona=fin-(tr.left+mx+40), estrecha=zona<230;
+    if(estrecha){zona=fin-(tr.left+mx+18);} /* pantallas de 1024-1300: menos holgura y motivo más pequeño antes que bajarlo bajo la cabecera */
+    if(zona<140)return;
+    var ini=fin-zona, w=Math.min(zona-12, 560), x=ini+(zona-w)/2;
+    ded.classList.add('lado'); ded.classList.toggle('estrecha',estrecha);
     var op=ded.offsetParent||document.body, pr=op.getBoundingClientRect();
-    ded.style.setProperty('--alto-motivo', Math.round(Math.min(ded.classList.contains('arbol-normal')?360:300, hr.height*(ded.classList.contains('arbol-normal')?0.72:0.5), w*1.1))+'px');
+    ded.style.setProperty('--alto-motivo', Math.round(Math.min(ded.classList.contains('arbol-normal')?360:300, hr.height*(ded.classList.contains('arbol-normal')?0.66:0.5), w*1.1))+'px');
     ded.style.width=w+'px'; ded.style.left=(x-pr.left)+'px';
     /* el bloque se apoya en la parte baja de la cabecera: su base coincide con la base del texto de ayuda, sin salir de la primera pantalla */
     var gu=document.querySelector('.guirnalda.on'), techoD=(gu?gu.getBoundingClientRect().bottom:hr.top)+22;
-    var baja=(ded.dataset.capa==='navidad'||ded.dataset.capa==='finano'||ded.classList.contains('arbol-normal'));
-    var base=ded.classList.contains('arbol-normal')?hr.bottom-62:(baja?hr.bottom-14:Math.min(hr.bottom-16, tr.bottom+36)), avail=base-techoD;
+    var esArbol=ded.classList.contains('arbol-normal'), baja=(ded.dataset.capa==='navidad'||ded.dataset.capa==='finano'||esArbol);
+    var base=baja?hr.bottom-14:Math.min(hr.bottom-16, tr.bottom+36), avail=base-techoD;
     ded.style.setProperty('--postal-w','250px');
-    var dh=ded.getBoundingClientRect().height;
+    /* el árbol se mide siempre con la capa de regalos y el mensaje de Navidad (ocultos), para que el árbol quede en el mismo sitio toda la temporada */
+    function medir(){ if(esArbol)ded.classList.add('medir','con-regalos'); var h=ded.getBoundingClientRect().height; if(esArbol){ded.classList.remove('medir'); ded.classList.toggle('con-regalos',capa==='navidad');} return h; }
+    var dh=medir();
     if(dh>avail){ /* reducir el motivo (postal, árbol) hasta que el bloque quepa entre la guirnalda y la base */
       var k=Math.max(.55, avail/dh);
       ded.style.setProperty('--postal-w', Math.round(250*k)+'px');
       ded.style.setProperty('--alto-motivo', Math.round(parseFloat(ded.style.getPropertyValue('--alto-motivo'))*k)+'px');
-      dh=ded.getBoundingClientRect().height;
+      dh=medir();
     }
     var top=Math.max(techoD, base-dh);
     ded.style.top=(top-pr.top)+'px';
