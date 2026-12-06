@@ -1,6 +1,6 @@
 # Adornos de temporada de la home · www.nerbitarte.com
 
-Versión v34 · 06/12/2026
+Versión v35 · 06/12/2026
 
 Repositorio GitHub Pages `txokonerbitarte-lab/reservas-nerbitarte`. La home es un único `index.html` estático;
 los adornos navideños van dentro de él (bloque CSS "TEMPORADAS", HTML de las capas y un `<script>` al final)
@@ -27,7 +27,7 @@ GitHub Pages republica en uno o dos minutos. Comprobar con recarga forzada (Ctrl
 
 | Periodo | Capa | Qué se ve |
 |---|---|---|
-| 6 dic – 6 ene (inclusive) | base | Guirnalda bajo la franja granate, trío de bolas y vela de adviento en el margen izquierdo, miniaturas en las columnas, árbol a la derecha del título en escritorio y centrado bajo la cabecera en móvil. Franja: "Eguberri on · desde 1976" (móvil: solo el saludo en euskera, también los días especiales). |
+| 6 dic – 6 ene (inclusive) | base | Guirnalda bajo la franja granate, trío de bolas y vela de adviento en el margen izquierdo, miniaturas en las columnas, árbol a la derecha del título en escritorio y centrado bajo la cabecera en móvil. Franja: "Eguberri on · desde 1976" (móvil, en una línea: "desde 1976" los días normales y el saludo en euskera los días señalados). |
 | 24 y 25 dic | navidad | Mismo árbol + regalos al pie + mensaje. Franja: "Eguberri on · Feliz Navidad". |
 | 31 dic y 1 ene | finano | Brindis sobre el fondo crema (sin tarjeta): copas con tres destellos de oro y el año en granate (se calcula solo; 2027 queda escrito en el HTML por si no hay JavaScript); debajo, el mensaje. |
 | 5 y 6 ene | reyes | Silueta de los Reyes con la estrella de Belén; tres regalos sustituyen a las miniaturas. |
@@ -42,7 +42,7 @@ Ejemplo: `https://www.nerbitarte.com/?temporada=reyes`.
 
 ## Cambiar fechas o textos
 
-La decisión de temporada está en un `<script>` corto dentro de `<head>`; la detección de móvil es la misma de la página (`body.movil`) y se reaplica al redimensionar (añade a `<html>` las clases `fiesta`, `capa-…` y `movil` antes del primer pintado); el motor que coloca las piezas está en el `<script>` final de `index.html` y lee esa decisión de `window.__fiesta`.
+El `<head>` decide la capa y una primera clase `movil` antes del primer pintado (añade a `<html>` las clases `fiesta`, `capa-…` y `movil`). La detección de dispositivo móvil es una sola función, `window.__fiesta.esMovilUA()`, que usa también `esMobil()` de la página; al cargar y en cada cambio de tamaño, el motor copia `body.movil` a `<html>` y recoloca los adornos; el motor que coloca las piezas está en el `<script>` final de `index.html` y lee esa decisión de `window.__fiesta`.
 
 En el `<script>` de `<head>`:
 
@@ -63,15 +63,20 @@ versión reducida: guirnalda de 42 px, bolas pequeñas, miniaturas y el bloque f
 
 ## Comprobaciones tras cada despliegue
 
-1. `https://www.nerbitarte.com/?temporada=navidad` muestra el árbol con los regalos al pie y el mensaje; `?temporada=reyes`, la caravana y los tres regalos sobre las columnas.
-2. `https://www.nerbitarte.com/?temporada=off` no descarga nada de `img/fiestas/` (pestaña Red de las herramientas del navegador, filtrar por "fiestas").
-3. `https://www.nerbitarte.com/CREDITS.md` abre y muestra la columna "Id · URL"; `https://www.nerbitarte.com/README_fiestas.md` abre.
-4. En un móvil real, la franja granate muestra el saludo en una sola línea y el árbol no cambia de sitio entre `?temporada=normal` y `?temporada=navidad`.
+1. `?temporada=navidad`: árbol con los regalos al pie y el mensaje; el árbol no cambia de sitio respecto a `?temporada=normal`.
+2. `?temporada=finano`: brindis (copas con destellos y el año del año siguiente) y mensaje, al lado del título en escritorio.
+3. `?temporada=reyes`: caravana con la estrella y los tres regalos sobre las columnas, en lugar de las bolas rojas.
+4. `?temporada=off`: no se descarga nada de `img/fiestas/` (pestaña Red de las herramientas del navegador, filtro "fiestas").
+5. Franja granate: el saludo se lee en oro claro (#e6cf95), de un solo tono, en escritorio y en móvil.
+6. Con la barra de desplazamiento siempre visible (Windows, o macOS con "Mostrar barras de desplazamiento: siempre"), entre 1024 y 1366 px: el adorno de la derecha no toca la barra y no aparece desplazamiento horizontal.
+7. Estrechar la ventana por debajo de 820 px y volver a ensancharla: la página pasa a la versión móvil y vuelve a la de escritorio sin quedarse a medias.
+8. En un móvil real (iPhone y Android): la franja ocupa una sola línea y el árbol no cambia de sitio entre `normal` y `navidad`.
+9. `/CREDITS.md` y `/README_fiestas.md` abren y muestran la versión publicada.
 
 Licencia de las imágenes: Pixabay Content License (https://pixabay.com/service/license-summary/); detalle por pieza en `CREDITS.md`.
 
 ## Imágenes y caché
 
-Las imágenes se piden con un sufijo de versión (`velas.webp?v=34`). Si se sustituye una imagen conservando su nombre,
-hay que subir también un `index.html` con el número incrementado (`?v=35`); si no, Safari y otros navegadores pueden
+Las imágenes se piden con un sufijo de versión (`velas.webp?v=35`). Si se sustituye una imagen conservando su nombre,
+hay que subir también un `index.html` con el número incrementado (`?v=36`); si no, Safari y otros navegadores pueden
 seguir mostrando la copia antigua durante unos minutos (GitHub Pages envía `max-age=600`).
