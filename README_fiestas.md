@@ -1,6 +1,6 @@
 # Adornos de temporada de la home · www.nerbitarte.com
 
-Versión v30 · 06/12/2026
+Versión v32 · 06/12/2026
 
 Repositorio GitHub Pages `txokonerbitarte-lab/reservas-nerbitarte`. La home es un único `index.html` estático;
 los adornos navideños van dentro de él (bloque CSS "TEMPORADAS", HTML de las capas y un `<script>` al final)
@@ -27,7 +27,7 @@ GitHub Pages republica en uno o dos minutos. Comprobar con recarga forzada (Ctrl
 
 | Periodo | Capa | Qué se ve |
 |---|---|---|
-| 6 dic – 6 ene (inclusive) | base | Guirnalda bajo la franja granate, trío de bolas y velas en el margen izquierdo, miniaturas en las columnas, árbol a la derecha del título (también en móvil). Saludo "Eguberri on". |
+| 6 dic – 6 ene (inclusive) | base | Guirnalda bajo la franja granate, trío de bolas y vela de adviento en el margen izquierdo, miniaturas en las columnas, árbol a la derecha del título en escritorio y centrado bajo la cabecera en móvil. Franja: "Eguberri on · desde 1976" (móvil: "Eguberri on"). |
 | 24 y 25 dic | navidad | Mismo árbol + regalos al pie + mensaje. Franja: "Eguberri on · Feliz Navidad". |
 | 31 dic y 1 ene | finano | Postal "Urte berri on / Feliz AAAA" (el año se calcula solo) + mensaje. |
 | 5 y 6 ene | reyes | Silueta de los Reyes con la estrella de Belén; tres regalos sustituyen a las miniaturas. |
@@ -42,12 +42,17 @@ Ejemplo: `https://www.nerbitarte.com/?temporada=reyes`.
 
 ## Cambiar fechas o textos
 
-En el `<script>` final de `index.html`:
+La decisión de temporada está en un `<script>` corto dentro de `<head>` (añade a `<html>` las clases `fiesta`, `capa-…` y `movil` antes del primer pintado); el motor que coloca las piezas está en el `<script>` final de `index.html` y lee esa decisión de `window.__fiesta`.
+
+En el `<script>` de `<head>`:
 
 - `INICIO={mes:11,dia:6}` y `FIN={mes:0,dia:6}` (meses de 0 a 11) acotan la temporada.
 - `capaDelDia()` decide los días especiales (24-25, 31-1, 5-6).
 - `textos={navidad:…, finano:…, reyes:…, ninguna:…}` son los saludos de la franja granate.
 - Los mensajes largos están en el HTML, en los bloques `<div class="dedicatoria …">`.
+- Las piezas de temporada se marcan con el atributo `data-fiesta` (`base`, `arbol`, `navidad`, `finano`, `reyes`). No confundir con `data-capa`, que usan los botones del plano (metro/bus).
+
+Prueba de fechas: en las herramientas del navegador (pestaña Sensores → "Override date", o `page.clock` en Playwright) fija la fecha y recarga; o usa `?temporada=` para forzar una capa sin tocar la fecha.
 
 Pantallas: en escritorio el motivo va a la derecha del título si hay sitio a su derecha (en la práctica desde unos 1024 px; la decisión es por espacio, no por anchura); el trío de bolas y las velas
 solo aparecen si el margen izquierdo es generoso (≥170 px / ≥150 px). En móvil (userAgent iPhone/Android) se usa una
