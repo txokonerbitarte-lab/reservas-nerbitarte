@@ -1,6 +1,6 @@
 # Adornos de temporada de la home · www.nerbitarte.com
 
-Versión v37 · 06/12/2026
+Versión v38 · 07/12/2026
 
 Repositorio GitHub Pages `txokonerbitarte-lab/reservas-nerbitarte`. La home es un único `index.html` estático;
 los adornos navideños van dentro de él (bloque CSS "TEMPORADAS", HTML de las capas y un `<script>` al final)
@@ -15,6 +15,7 @@ index.html            → raíz (sustituye al anterior)
 CREDITS.md            → raíz
 README_fiestas.md     → raíz (este fichero)
 img/fiestas/*.webp    → carpeta img/fiestas/ (15 ficheros)
+img/*.webp            → carpeta img/ (3 ficheros: pañuelo de Aste Nagusia y fachada en 1086 y 700 px; desde la v38)
 ```
 
 Pasos en GitHub (web): en la raíz del repo, "Add file → Upload files"; arrastra de una vez `index.html`, `CREDITS.md`,
@@ -80,14 +81,40 @@ Licencia de las imágenes: Pixabay Content License (https://pixabay.com/service/
 
 ## Imágenes y caché
 
-Las imágenes se piden con un sufijo de versión (`velas.webp?v=37`). Si se sustituye una imagen conservando su nombre,
-hay que subir también un `index.html` con el número siguiente (de `?v=37` a `?v=38`); si no, Safari y otros navegadores pueden
+Las imágenes se piden con un sufijo de versión (`velas.webp?v=38`). Si se sustituye una imagen conservando su nombre,
+hay que subir también un `index.html` con el número siguiente (de `?v=38` a `?v=39`); si no, Safari y otros navegadores pueden
 seguir mostrando la copia antigua durante unos minutos (GitHub Pages envía `max-age=600`).
 
-## Guirnalda (v37)
+## Guirnalda (v38)
 
-`guirnalda_tile.webp` (1191×150) es un mosaico de 16 tramos tomados de una sola fotografía (jawadbey, 9253988): 4 trozos
+`guirnalda_tile.webp` (1742×150) es un mosaico de 24 tramos tomados de una sola fotografía (jawadbey, 9253988): 4 trozos
 distintos, unos volteados en horizontal, en tres tonos (original, cobre y champán) y con el regalo
-solo en una de cada cuatro apariciones (en las otras, sustituido por abeto de la misma foto); las dos mitades del mosaico no se repiten. Las uniones siguen el contorno de las ramas (corte de mínimo error), así que no hay
-costuras rectas. El periodo pintado es de unos 570 px a 72 px de alto. Bajo el mosaico, la misma regla CSS pinta una franja granate
+solo en una de las seis apariciones del trozo que lo lleva (en las otras, sustituido por abeto de la misma foto); las dos mitades del mosaico no se repiten. Las uniones siguen el contorno de las ramas (corte de mínimo error), así que no hay
+costuras rectas. El periodo pintado es de unos 836 px a 72 px de alto (a 1920 px se ve algo más de dos veces). Bajo el mosaico, la misma regla CSS pinta una franja granate
 de 21 px (15 px en móvil) que prolonga la banda y tapa los huecos entre las puntas de las ramas.
+
+## Carga y estabilidad (v38)
+
+- El emblema del 50 aniversario es el elemento más grande de la primera pantalla y sigue incrustado en el HTML a propósito: llega
+  con la propia página (medido en red lenta, sacarlo a un fichero lo retrasa unos 170 ms). Ahora lleva `width`/`height`, así que
+  reserva su sitio antes de decodificarse y el texto de la cabecera ya no se mueve.
+- Dos imágenes de la home que iban en base64 pasan a ficheros en `img/`: `panuelo_aste_nagusia.webp` (iba antes del emblema en el
+  HTML y lo retrasaba; con `loading="lazy"`, el resto del año no se descarga) y `fachada.webp` / `fachada_700.webp` (la foto de la ficha del mapa:
+  imagen normal en el HTML con `srcset`, `width`/`height`, `loading="lazy"` y `decoding="async"`; se ve también sin JavaScript). El HTML baja de unos 510 KB a unos 370 KB y el emblema se pinta unos 200 ms antes en red lenta (4G lento simulado).
+- La guirnalda no se precarga: en red lenta competía con el HTML y retrasaba el emblema (medido en la auditoría de la v38).
+- El saludo de la franja granate lo escribe un script en línea justo después de la franja, con la misma función
+  (`__fiesta.textoBanda()`) que usa el motor. Mientras tanto, en temporada el texto base está oculto (`visibility:hidden`), así que
+  aunque el navegador pinte antes de tiempo no se ve ningún salto.
+- Entre el final del título y el motivo lateral (desde 1400 px) quedan al menos 64 px de aire.
+
+## Excepción documentada: pantallas de 768 px de alto
+
+En portátiles de 1024 y 1366 × 768, en Fin de año y Reyes el motivo empieza en la primera pantalla, pero su mensaje queda justo
+por debajo (el árbol, en cambio, cabe entero). La cabecera original (logo del 50 aniversario y título) ocupa ya unos 570 px y no se
+toca; encoger más el motivo lo dejaría por debajo de un tamaño digno. Se acepta: el mensaje aparece con el primer gesto de
+desplazamiento y en el resto de tamaños se ve completo.
+
+## Excepción documentada: vela de adviento
+
+`velas.webp` mide 400 px y se pinta a 280 px como máximo (1920 px de ventana); en pantallas retina se ve ampliada ×1,4. No hay
+una fuente de más resolución reproducible del mismo recorte. Se sustituirá si aparece una de al menos 560 px.

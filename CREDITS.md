@@ -1,6 +1,6 @@
 # Créditos de las imágenes de temporada · www.nerbitarte.com
 
-Versión v37 · 06/12/2026
+Versión v38 · 07/12/2026
 
 Carpeta `img/fiestas/`. Todas proceden de Pixabay (Pixabay Content License, https://pixabay.com/service/license-summary/ : uso libre, sin atribución obligatoria,
 modificación permitida) salvo que se indique otra cosa. Se han recortado, reducido a WebP y, en su caso, recoloreado.
@@ -8,7 +8,7 @@ Las URL son las páginas de origen en Pixabay; donde no se conservó el id de de
 
 | Fichero | Motivo | Autor (Pixabay) | Id · URL | Uso en la web |
 |---|---|---|---|---|
-| guirnalda_tile.webp | Guirnalda de abeto con bolas mate y brillantes, piñas y regalos dorados (fotografía; fondo y sombra eliminados, brillos de las bolas reconstruidos, verde templado hacia oliva; mosaico de 16 tramos con 4 trozos, volteados, en tres tonos y el regalo en una de cada cuatro apariciones; 1191×150) | jawadbey | 9253988 · https://pixabay.com/images/id-9253988/ | Bajo la franja granate, 6 dic – 6 ene |
+| guirnalda_tile.webp | Guirnalda de abeto con bolas mate y brillantes, piñas y un regalo dorado (fotografía; fondo y sombra eliminados, brillos de las bolas reconstruidos, verde templado hacia oliva; mosaico de 24 tramos con 4 trozos, volteados, en tres tonos y el regalo en una de cada seis apariciones; 1742×150) | jawadbey | 9253988 · https://pixabay.com/images/id-9253988/ | Bajo la franja granate, 6 dic – 6 ene |
 | bola_oro.webp, bola_blanca.webp | Bolas doradas y blancas (extraídas del racimo original; reexportadas a 220 px) | lumixdesigner | 1885470 · https://pixabay.com/es/illustrations/-1885470/ (página "Gold and white Christmas baubles") | Trío de bolas en el margen izquierdo |
 | velas.webp | Vela crema con lazo rojo, abeto, piñas y bayas (PNG con transparencia del autor; 400 px) | olenchic | 10006323 · https://pixabay.com/es/illustrations/id-10006323/ ("candle") | Margen izquierdo, sobre la línea de "El txoko" |
 | bola_estrellas.webp, bola_espiral.webp, bola_copos_fila.webp | Tres bolas rojas con filete de oro, de la misma serie (vector; rasterizadas a 100 px) | roszie | 7431330 · https://pixabay.com/es/vectors/id-7431330/ ("christmas") | Miniaturas de las columnas "El txoko", "Los socios" y "50 años" |
