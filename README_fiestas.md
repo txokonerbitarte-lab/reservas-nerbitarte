@@ -1,6 +1,6 @@
 # Adornos de temporada de la home · www.nerbitarte.com
 
-Versión v38 · 07/12/2026
+Versión v39 · 07/12/2026
 
 Repositorio GitHub Pages `txokonerbitarte-lab/reservas-nerbitarte`. La home es un único `index.html` estático;
 los adornos navideños van dentro de él (bloque CSS "TEMPORADAS", HTML de las capas y un `<script>` al final)
@@ -81,8 +81,8 @@ Licencia de las imágenes: Pixabay Content License (https://pixabay.com/service/
 
 ## Imágenes y caché
 
-Las imágenes se piden con un sufijo de versión (`velas.webp?v=38`). Si se sustituye una imagen conservando su nombre,
-hay que subir también un `index.html` con el número siguiente (de `?v=38` a `?v=39`); si no, Safari y otros navegadores pueden
+Las imágenes se piden con un sufijo de versión (`velas.webp?v=39`). Si se sustituye una imagen conservando su nombre,
+hay que subir también un `index.html` con el número siguiente (de `?v=39` a `?v=40`); si no, Safari y otros navegadores pueden
 seguir mostrando la copia antigua durante unos minutos (GitHub Pages envía `max-age=600`).
 
 ## Guirnalda (v38)
@@ -105,7 +105,16 @@ de 21 px (15 px en móvil) que prolonga la banda y tapa los huecos entre las pun
 - El saludo de la franja granate lo escribe un script en línea justo después de la franja, con la misma función
   (`__fiesta.textoBanda()`) que usa el motor. Mientras tanto, en temporada el texto base está oculto (`visibility:hidden`), así que
   aunque el navegador pinte antes de tiempo no se ve ningún salto.
-- Entre el final del título y el motivo lateral (desde 1400 px) quedan al menos 64 px de aire.
+- Entre el final del título y el motivo lateral (desde 1400 px) quedan al menos 64 px de aire, y al menos 44 px entre el motivo y
+  el borde derecho de la ventana (también en Reyes, el motivo más ancho).
+- Estabilidad con la barra de desplazamiento clásica (Windows) — v39: `html{scrollbar-gutter:stable}` reserva su hueco desde el
+  principio. Antes la página se corría 7-15 px al aparecer la barra (CLS ≈ 0,009, en todas las capas y también fuera de temporada).
+- La cabecera no se muestra hasta que ha llegado entera (`.hero-text:not(:has(> .ayuda)){visibility:hidden}`): en red lenta el
+  navegador podía pintarla a medias y el bloque centrado daba un pequeño salto al completarse. Navegadores sin `:has` ignoran la regla.
+  ¡Ojo! Si algún día se quita o se renombra la línea de ayuda de la cabecera (`<span class="ayuda">`), hay que cambiar también
+  esta regla; si no, la cabecera quedaría oculta. Esta regla y `scrollbar-gutter` se aplican todo el año (bloque «Reglas generales»).
+- La foto de la fachada declara `sizes="(max-width:820px) 92vw, 340px"`, su ancho real pintado: en escritorio, también en pantallas
+  retina, basta la versión de 700 px.
 
 ## Excepción documentada: pantallas de 768 px de alto
 
