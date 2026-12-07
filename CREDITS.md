@@ -1,6 +1,6 @@
 # Créditos de las imágenes de temporada · www.nerbitarte.com
 
-Versión v36 · 06/12/2026
+Versión v37 · 06/12/2026
 
 Carpeta `img/fiestas/`. Todas proceden de Pixabay (Pixabay Content License, https://pixabay.com/service/license-summary/ : uso libre, sin atribución obligatoria,
 modificación permitida) salvo que se indique otra cosa. Se han recortado, reducido a WebP y, en su caso, recoloreado.
@@ -8,17 +8,17 @@ Las URL son las páginas de origen en Pixabay; donde no se conservó el id de de
 
 | Fichero | Motivo | Autor (Pixabay) | Id · URL | Uso en la web |
 |---|---|---|---|---|
-| guirnalda_tile.webp | Guirnalda de abeto con bolas mate y brillantes, piñas y un regalo dorado (fotografía; fondo y sombra eliminados, brillos de las bolas reconstruidos, verde templado hacia oliva; mosaico de 3 trozos en 9 posiciones con costuras por corte de mínimo error; 893×150) | jawadbey | 9253988 · https://pixabay.com/images/id-9253988/ | Bajo la franja granate, 6 dic – 6 ene |
-| bola_oro.webp, bola_blanca.webp | Bolas doradas y blancas (extraídas del racimo original) | lumixdesigner | 1885470 · https://pixabay.com/es/illustrations/-1885470/ (página "Gold and white Christmas baubles") | Trío de bolas en el margen izquierdo |
+| guirnalda_tile.webp | Guirnalda de abeto con bolas mate y brillantes, piñas y regalos dorados (fotografía; fondo y sombra eliminados, brillos de las bolas reconstruidos, verde templado hacia oliva; mosaico de 16 tramos con 4 trozos, volteados, en tres tonos y el regalo en una de cada cuatro apariciones; 1191×150) | jawadbey | 9253988 · https://pixabay.com/images/id-9253988/ | Bajo la franja granate, 6 dic – 6 ene |
+| bola_oro.webp, bola_blanca.webp | Bolas doradas y blancas (extraídas del racimo original; reexportadas a 220 px) | lumixdesigner | 1885470 · https://pixabay.com/es/illustrations/-1885470/ (página "Gold and white Christmas baubles") | Trío de bolas en el margen izquierdo |
 | velas.webp | Vela crema con lazo rojo, abeto, piñas y bayas (PNG con transparencia del autor; 400 px) | olenchic | 10006323 · https://pixabay.com/es/illustrations/id-10006323/ ("candle") | Margen izquierdo, sobre la línea de "El txoko" |
-| bola_estrellas.webp, bola_espiral.webp, bola_copos_fila.webp | Tres bolas rojas con filete de oro, de la misma serie (vector) | roszie | 7431330 · https://pixabay.com/es/vectors/id-7431330/ ("christmas") | Miniaturas de las columnas "El txoko", "Los socios" y "50 años" |
-| arbol_sinregalos.webp | Árbol de Navidad decorado | darkmoon_art | 6693314 · https://pixabay.com/es/illustrations/%C3%A1rbol-de-navidad-adornos-de-navidad-6693314/ | Columna derecha, toda la temporada |
-| regalos_arbol.webp | Regalos y falda roja al pie del árbol (recortados del árbol con regalos, IA) | fazlerabbi64410 | 9270281 · https://pixabay.com/es/illustrations/ai-generado-navidad-estrellas-9270281/ | Capa sobre la base del árbol, 24 y 25 de diciembre |
+| bola_estrellas.webp, bola_espiral.webp, bola_copos_fila.webp | Tres bolas rojas con filete de oro, de la misma serie (vector; rasterizadas a 100 px) | roszie | 7431330 · https://pixabay.com/es/vectors/id-7431330/ ("christmas") | Miniaturas de las columnas "El txoko", "Los socios" y "50 años" |
+| arbol_sinregalos.webp | Árbol de Navidad decorado (recortado, 470×600) | darkmoon_art | 6693314 · https://pixabay.com/es/illustrations/%C3%A1rbol-de-navidad-adornos-de-navidad-6693314/ | Columna derecha, toda la temporada |
+| regalos_arbol.webp | Regalos y falda roja al pie del árbol (recortados del árbol con regalos, IA; 503×160) | fazlerabbi64410 | 9270281 · https://pixabay.com/es/illustrations/ai-generado-navidad-estrellas-9270281/ | Capa sobre la base del árbol, 24 y 25 de diciembre |
 | copas_brindis.webp | Dos copas de cava brindando, sin lazos (vector rasterizado a 440 px; cava aclarado a dorado) | openclipart-vectors | 160866 · https://pixabay.com/es/vectors/id-160866/ ("champagne") | Brindis de Fin de año, 31 dic y 1 ene |
-| reyes_b.webp | Tres Reyes Magos a camello, silueta (recoloreada a tinta) | flutie8211 | 10587277 · https://pixabay.com/es/illustrations/tres-reyes-magos-los-reyes-magos-10587277/ | Columna derecha, 5 y 6 de enero |
+| reyes_b.webp | Tres Reyes Magos a camello, silueta (recoloreada a tinta; reexportada a 720 px) | flutie8211 | 10587277 · https://pixabay.com/es/illustrations/tres-reyes-magos-los-reyes-magos-10587277/ | Columna derecha, 5 y 6 de enero |
 | estrella.webp | Estrella de Belén dorada con estela (reexportada a 170 px) | doktorkleinmusic | 10539400 · https://pixabay.com/es/illustrations/estrella-de-bel%C3%A9n-estrella-de-navidad-10539400/ | Sobre la caravana de Reyes |
-| regalo_rojo.webp | Regalo rojo con lazo dorado (recortado de la guirnalda anterior, id 9253987) | jawadbey | 9253987 · https://pixabay.com/es/illustrations/navidad-cumplea%C3%B1os-colores-9253987/ | Columna "El txoko", 5 y 6 de enero |
-| regalo_oro.webp | Regalo dorado con lazo rojo (recortado de la guirnalda) | jawadbey | 9253987 · (misma página) | Columna "Los socios", 5 y 6 de enero |
-| regalo_oro2.webp | Regalo dorado con lazo rojo de purpurina (recortado de la guirnalda) | jawadbey | 9253987 · (misma página) | Columna "50 años", 5 y 6 de enero |
+| regalo_rojo.webp | Regalo rojo con lazo dorado (120 px; recortado de la guirnalda anterior, id 9253987) | jawadbey | 9253987 · https://pixabay.com/es/illustrations/navidad-cumplea%C3%B1os-colores-9253987/ | Columna "El txoko", 5 y 6 de enero |
+| regalo_oro.webp | Regalo dorado con lazo rojo (120 px; recortado de la guirnalda anterior, id 9253987) | jawadbey | 9253987 · (misma página) | Columna "Los socios", 5 y 6 de enero |
+| regalo_oro2.webp | Regalo dorado con lazo rojo de purpurina (120 px; recortado de la guirnalda anterior, id 9253987) | jawadbey | 9253987 · (misma página) | Columna "50 años", 5 y 6 de enero |
 
 Las 15 piezas están trazadas a su página de Pixabay (autor e id).
