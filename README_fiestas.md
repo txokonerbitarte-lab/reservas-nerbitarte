@@ -1,6 +1,6 @@
 # Adornos de temporada de la home · www.nerbitarte.com
 
-Versión v39 · 07/12/2026
+Versión v40 · 07/12/2026
 
 Repositorio GitHub Pages `txokonerbitarte-lab/reservas-nerbitarte`. La home es un único `index.html` estático;
 los adornos navideños van dentro de él (bloque CSS "TEMPORADAS", HTML de las capas y un `<script>` al final)
@@ -81,8 +81,8 @@ Licencia de las imágenes: Pixabay Content License (https://pixabay.com/service/
 
 ## Imágenes y caché
 
-Las imágenes se piden con un sufijo de versión (`velas.webp?v=39`). Si se sustituye una imagen conservando su nombre,
-hay que subir también un `index.html` con el número siguiente (de `?v=39` a `?v=40`); si no, Safari y otros navegadores pueden
+Las imágenes se piden con un sufijo de versión (`velas.webp?v=40`). Si se sustituye una imagen conservando su nombre,
+hay que subir también un `index.html` con el número siguiente (de `?v=40` a `?v=41`); si no, Safari y otros navegadores pueden
 seguir mostrando la copia antigua durante unos minutos (GitHub Pages envía `max-age=600`).
 
 ## Guirnalda (v38)
@@ -115,6 +115,26 @@ de 21 px (15 px en móvil) que prolonga la banda y tapa los huecos entre las pun
   esta regla; si no, la cabecera quedaría oculta. Esta regla y `scrollbar-gutter` se aplican todo el año (bloque «Reglas generales»).
 - La foto de la fachada declara `sizes="(max-width:820px) 92vw, 340px"`, su ancho real pintado: en escritorio, también en pantallas
   retina, basta la versión de 700 px.
+
+## Fuentes y estabilidad (v40)
+
+Las fuentes de Google (Playfair Display y Jost) llegan después del primer pintado. Para que ese cambio no mueva nada:
+
+- **Respaldo con las mismas medidas.** Un bloque `<style>` en la cabecera define `"Playfair Fallback"` (Times New Roman) y
+  `"Jost Fallback"` (Arial) con `size-adjust`, `ascent-override` y `descent-override` calculados con las fuentes reales, por peso
+  y estilo (anchos medidos en el navegador: diferencia < 0,1 %). Van en las pilas `--serif` y `--sans` justo detrás de la fuente
+  de Google. Si algún día se cambian las fuentes de Google, hay que recalcular esos valores.
+- **Anchos en `em`, no en `ch`.** `ch` es el ancho del «0» de la fuente activa y cambia al llegar la fuente: los mensajes del
+  motivo usan `16.95em` (centrado) y `14.7em` (lateral), y los párrafos de las columnas `20.9em` (los mismos anchos de antes).
+- **Esperar solo a las fuentes que cuentan.** El script pide con `document.fonts.load()` las cuatro variantes que deciden dónde va el
+  motivo (Playfair 600 e itálica, Jost 400 y 500); cuando están (o a los 4 s como máximo) añade la clase `fuentes` a `<html>`.
+  Hasta entonces, el motivo lateral (desde 1400 px) y el mensaje de la festividad están con `visibility:hidden`: el mensaje usa
+  `text-wrap:balance`, que con la letra provisional podría repartir las líneas de otra forma. Ocultos, no pueden dar saltos.
+- **Una vez visible, el motivo lateral no se vuelve a mover** mientras no cambie el tamaño de la ventana, aunque las fuentes lleguen
+  después del tope de 4 s. Además, la guirnalda se activa antes de colocarlo, para que su techo sea el bueno desde la primera vez.
+- **Medido** con las fuentes reales y la barra de desplazamiento clásica, 41 casos por retraso (1024-1920 px y móvil, cinco capas):
+  CLS 0 sin retraso y con 0,8 s por fuente. Con un retraso extremo (2 s por fuente, 6 s en total) queda un único caso de 0,0005
+  (Reyes a 1440 px): el mensaje ya visible se reparte de nuevo al llegar la fuente pasado el tope de 4 s.
 
 ## Excepción documentada: pantallas de 768 px de alto
 

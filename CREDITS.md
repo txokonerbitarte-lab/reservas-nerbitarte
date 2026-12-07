@@ -1,6 +1,6 @@
 # Créditos de las imágenes de temporada · www.nerbitarte.com
 
-Versión v39 · 07/12/2026
+Versión v40 · 07/12/2026
 
 Carpeta `img/fiestas/`. Todas proceden de Pixabay (Pixabay Content License, https://pixabay.com/service/license-summary/ : uso libre, sin atribución obligatoria,
 modificación permitida) salvo que se indique otra cosa. Se han recortado, reducido a WebP y, en su caso, recoloreado.
