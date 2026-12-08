@@ -1,6 +1,6 @@
 # Adornos de temporada de la home · www.nerbitarte.com
 
-Versión v40 · 07/12/2026
+Versión v43 · 08/12/2026
 
 Repositorio GitHub Pages `txokonerbitarte-lab/reservas-nerbitarte`. La home es un único `index.html` estático;
 los adornos navideños van dentro de él (bloque CSS "TEMPORADAS", HTML de las capas y un `<script>` al final)
@@ -15,7 +15,7 @@ index.html            → raíz (sustituye al anterior)
 CREDITS.md            → raíz
 README_fiestas.md     → raíz (este fichero)
 img/fiestas/*.webp    → carpeta img/fiestas/ (15 ficheros)
-img/*.webp            → carpeta img/ (3 ficheros: pañuelo de Aste Nagusia y fachada en 1086 y 700 px; desde la v38)
+img/*.webp            → carpeta img/ (4 ficheros: pañuelo de Aste Nagusia, fachada en 1086 y 700 px y, desde la v41, felicitacion_navidad.webp)
 ```
 
 Pasos en GitHub (web): en la raíz del repo, "Add file → Upload files"; arrastra de una vez `index.html`, `CREDITS.md`,
@@ -31,6 +31,7 @@ GitHub Pages republica en uno o dos minutos. Comprobar con recarga forzada (Ctrl
 | 6 dic – 6 ene (inclusive) | base | Guirnalda bajo la franja granate, trío de bolas y vela de adviento en el margen izquierdo, miniaturas en las columnas, árbol a la derecha del título en escritorio desde 1400 px y centrado bajo la cabecera por debajo de 1400 px y en móvil. Franja: "Eguberri on · desde 1976" (móvil, en una línea: "desde 1976" los días normales y el saludo en euskera los días señalados). |
 | 24 y 25 dic | navidad | Mismo árbol + regalos al pie + mensaje. Franja: "Eguberri on · Feliz Navidad". |
 | 31 dic y 1 ene | finano | Brindis sobre el fondo crema (sin tarjeta): copas con tres destellos de oro y el año en granate (se calcula solo; 2027 queda escrito en el HTML por si no hay JavaScript); debajo, el mensaje. |
+| 22 dic 2026 – 6 ene 2027 (solo esta temporada) | vídeo | Tarjeta «Nuestra felicitación de Navidad» bajo «Reservas, turnos…»: abre el vídeo de YouTube en una ventana (ver «Vídeo de felicitación (v41)»). |
 | 5 y 6 ene | reyes | Silueta de los Reyes con la estrella de Belén; tres regalos sustituyen a las miniaturas. |
 | Resto del año | — | Nada: la home queda como siempre y no se descarga ninguna imagen de `img/fiestas/`. |
 
@@ -81,8 +82,8 @@ Licencia de las imágenes: Pixabay Content License (https://pixabay.com/service/
 
 ## Imágenes y caché
 
-Las imágenes se piden con un sufijo de versión (`velas.webp?v=40`). Si se sustituye una imagen conservando su nombre,
-hay que subir también un `index.html` con el número siguiente (de `?v=40` a `?v=41`); si no, Safari y otros navegadores pueden
+Las imágenes se piden con un sufijo de versión (`velas.webp?v=43`). Si se sustituye una imagen conservando su nombre,
+hay que subir también un `index.html` con el número siguiente (de `?v=43` a `?v=44`); si no, Safari y otros navegadores pueden
 seguir mostrando la copia antigua durante unos minutos (GitHub Pages envía `max-age=600`).
 
 ## Guirnalda (v38)
@@ -147,3 +148,13 @@ desplazamiento y en el resto de tamaños se ve completo.
 
 `velas.webp` mide 400 px y se pinta a 280 px como máximo (1920 px de ventana); en pantallas retina se ve ampliada ×1,4. No hay
 una fuente de más resolución reproducible del mismo recorte. Se sustituirá si aparece una de al menos 560 px.
+
+## Vídeo de felicitación (v42)
+
+- **Qué es:** tarjeta crema con borde oro debajo de «Reservas, turnos de bodeguero y tu cuenta» (en el móvil, antes del motivo del día). Al pulsarla se abre el vídeo de felicitación de Navidad 2026, versión acortada v14 (YouTube `3kAxBiZMx8k`, 16:9, 0:48; desde la v43) en una ventana sobre la página.
+- **Cuándo:** solo del 22/12/2026 al 06/01/2027, ambos incluidos, hora local del navegador (`VIDEO_DESDE` y `VIDEO_HASTA`, en el script del `<head>`). **Caduca solo** (v42): otro año, si no se pone un vídeo nuevo, la tarjeta no aparece; así nunca sale la felicitación de un año pasado. Lo decide el script del `<head>` (clase `html.vid`), antes del primer pintado: CLS 0. En red lenta la cabecera no se muestra hasta que llega su última pieza, la tarjeta (`.hero-text:not(:has(> #vfAbrir))`; el botón está en el HTML todo el año). Fuera de esas fechas la tarjeta no se ve y su miniatura no se descarga.
+- **Probar:** `?temporada=navidad|finano|reyes` lo muestran; `normal|off` no. `?video=on|off` manda sobre todo lo demás (p. ej. `?temporada=normal&video=on`).
+- **Rendimiento:** la página no carga nada de YouTube hasta que se pulsa. La miniatura (`img/felicitacion_navidad.webp`, 21 KB) es la miniatura propia del vídeo en YouTube (`20261207_Nerbitarte_Felicitacion_Navidad_Miniatura_YouTube_v09.jpg`).
+- **Reproductor:** iframe de `youtube-nocookie.com` con `referrerpolicy="strict-origin-when-cross-origin"` (sin él YouTube da el «Error 153»), autoplay, `playsinline`. Se cierra con ✕ (44 px), clic fuera o Esc (Esc no funciona si el foco está dentro del reproductor, porque YouTube se queda la tecla; la ✕ siempre está accesible con el teclado). Al cerrar se destruye el iframe y el foco vuelve a la tarjeta. Mientras está abierto, la página de detrás queda inerte (`inert`) y un doble clic en la tarjeta no cierra el vídeo recién abierto.
+- **Cambiar de vídeo otro año:** (1) poner las fechas nuevas en `VIDEO_DESDE` y `VIDEO_HASTA` (script del `<head>`); (2) sustituir el identificador en `var ID='3kAxBiZMx8k'` (script del final de `index.html`); (3) sustituir la miniatura `img/felicitacion_navidad.webp` (mismo nombre); (4) cambiar la duración «0:48» del texto y del `aria-label`; (5) subir `?v=`. Para retirarlo, `?video=off` en pruebas o quitar la clase `vid` del script del `<head>`.
+- **Requisitos en YouTube Studio:** visibilidad pública u oculta (nunca privada), «Permitir inserción» activado y sin reclamaciones de derechos de la música (pestaña «Derechos de autor»). El vídeo anterior (`PVM7KQfiPCQ`) se comprobó el 07/12/2026. El nuevo (`3kAxBiZMx8k`, v43) se comprobó el 08/12/2026: inserción permitida y reproducción correcta dentro de www.nerbitarte.com; reclamaciones de música **sin verificar**.

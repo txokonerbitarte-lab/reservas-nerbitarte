@@ -1,6 +1,6 @@
 # Créditos de las imágenes de temporada · www.nerbitarte.com
 
-Versión v40 · 07/12/2026
+Versión v43 · 08/12/2026
 
 Carpeta `img/fiestas/`. Todas proceden de Pixabay (Pixabay Content License, https://pixabay.com/service/license-summary/ : uso libre, sin atribución obligatoria,
 modificación permitida) salvo que se indique otra cosa. Se han recortado, reducido a WebP y, en su caso, recoloreado.
@@ -22,3 +22,9 @@ Las URL son las páginas de origen en Pixabay; donde no se conservó el id de de
 | regalo_oro2.webp | Regalo dorado con lazo rojo de purpurina (120 px; recortado de la guirnalda anterior, id 9253987) | jawadbey | 9253987 · (misma página) | Columna "50 años", 5 y 6 de enero |
 
 Las 15 piezas están trazadas a su página de Pixabay (autor e id).
+
+## Imagen propia (v41, sustituida en la v43)
+
+| Fichero | Qué es | Autor | Uso |
+|---|---|---|---|
+| img/felicitacion_navidad.webp | Miniatura de YouTube del vídeo de felicitación de Navidad 2026 (v14, acortado) | Txoko Nerbitarte (vídeo propio) | Miniatura de la tarjeta del vídeo, 22 dic – 6 ene |
