@@ -1,6 +1,6 @@
 # Créditos de las imágenes de temporada · www.nerbitarte.com
 
-Versión v43 · 08/12/2026
+Versión v44 · 24/12/2026
 
 Carpeta `img/fiestas/`. Todas proceden de Pixabay (Pixabay Content License, https://pixabay.com/service/license-summary/ : uso libre, sin atribución obligatoria,
 modificación permitida) salvo que se indique otra cosa. Se han recortado, reducido a WebP y, en su caso, recoloreado.
@@ -23,8 +23,8 @@ Las URL son las páginas de origen en Pixabay; donde no se conservó el id de de
 
 Las 15 piezas están trazadas a su página de Pixabay (autor e id).
 
-## Imagen propia (v41, sustituida en la v43)
+## Imagen propia (v41, sustituida en la v43 y en la v44)
 
 | Fichero | Qué es | Autor | Uso |
 |---|---|---|---|
-| img/felicitacion_navidad.webp | Miniatura de YouTube del vídeo de felicitación de Navidad 2026 (v14, acortado) | Txoko Nerbitarte (vídeo propio) | Miniatura de la tarjeta del vídeo, 22 dic – 6 ene |
+| img/felicitacion_navidad.webp | Miniatura de YouTube del vídeo de felicitación de Navidad 2026 (v16, en 3D) | Txoko Nerbitarte (vídeo propio) | Miniatura de la tarjeta del vídeo, 22 dic – 6 ene |

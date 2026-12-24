@@ -1,6 +1,6 @@
 # Adornos de temporada de la home · www.nerbitarte.com
 
-Versión v43 · 08/12/2026
+Versión v44 · 24/12/2026
 
 Repositorio GitHub Pages `txokonerbitarte-lab/reservas-nerbitarte`. La home es un único `index.html` estático;
 los adornos navideños van dentro de él (bloque CSS "TEMPORADAS", HTML de las capas y un `<script>` al final)
@@ -82,8 +82,8 @@ Licencia de las imágenes: Pixabay Content License (https://pixabay.com/service/
 
 ## Imágenes y caché
 
-Las imágenes se piden con un sufijo de versión (`velas.webp?v=43`). Si se sustituye una imagen conservando su nombre,
-hay que subir también un `index.html` con el número siguiente (de `?v=43` a `?v=44`); si no, Safari y otros navegadores pueden
+Las imágenes se piden con un sufijo de versión (`velas.webp?v=44`). Si se sustituye una imagen conservando su nombre,
+hay que subir también un `index.html` con el número siguiente (de `?v=44` a `?v=45`); si no, Safari y otros navegadores pueden
 seguir mostrando la copia antigua durante unos minutos (GitHub Pages envía `max-age=600`).
 
 ## Guirnalda (v38)
@@ -151,10 +151,10 @@ una fuente de más resolución reproducible del mismo recorte. Se sustituirá si
 
 ## Vídeo de felicitación (v42)
 
-- **Qué es:** tarjeta crema con borde oro debajo de «Reservas, turnos de bodeguero y tu cuenta» (en el móvil, antes del motivo del día). Al pulsarla se abre el vídeo de felicitación de Navidad 2026, versión acortada v14 (YouTube `3kAxBiZMx8k`, 16:9, 0:48; desde la v43) en una ventana sobre la página.
+- **Qué es:** tarjeta crema con borde oro debajo de «Reservas, turnos de bodeguero y tu cuenta» (en el móvil, antes del motivo del día). Al pulsarla se abre el vídeo de felicitación de Navidad 2026, versión en 3D v16 (YouTube `T9St4DSJw0c`, 16:9, 0:48; desde la v44) en una ventana sobre la página.
 - **Cuándo:** solo del 22/12/2026 al 06/01/2027, ambos incluidos, hora local del navegador (`VIDEO_DESDE` y `VIDEO_HASTA`, en el script del `<head>`). **Caduca solo** (v42): otro año, si no se pone un vídeo nuevo, la tarjeta no aparece; así nunca sale la felicitación de un año pasado. Lo decide el script del `<head>` (clase `html.vid`), antes del primer pintado: CLS 0. En red lenta la cabecera no se muestra hasta que llega su última pieza, la tarjeta (`.hero-text:not(:has(> #vfAbrir))`; el botón está en el HTML todo el año). Fuera de esas fechas la tarjeta no se ve y su miniatura no se descarga.
 - **Probar:** `?temporada=navidad|finano|reyes` lo muestran; `normal|off` no. `?video=on|off` manda sobre todo lo demás (p. ej. `?temporada=normal&video=on`).
-- **Rendimiento:** la página no carga nada de YouTube hasta que se pulsa. La miniatura (`img/felicitacion_navidad.webp`, 21 KB) es la miniatura propia del vídeo en YouTube (`20261207_Nerbitarte_Felicitacion_Navidad_Miniatura_YouTube_v09.jpg`).
+- **Rendimiento:** la página no carga nada de YouTube hasta que se pulsa. La miniatura (`img/felicitacion_navidad.webp`, 31 KB) es la miniatura propia del vídeo en YouTube (`20261223_Nerbitarte_Felicitacion_Navidad_3D_Miniatura_YouTube_v16.jpg`).
 - **Reproductor:** iframe de `youtube-nocookie.com` con `referrerpolicy="strict-origin-when-cross-origin"` (sin él YouTube da el «Error 153»), autoplay, `playsinline`. Se cierra con ✕ (44 px), clic fuera o Esc (Esc no funciona si el foco está dentro del reproductor, porque YouTube se queda la tecla; la ✕ siempre está accesible con el teclado). Al cerrar se destruye el iframe y el foco vuelve a la tarjeta. Mientras está abierto, la página de detrás queda inerte (`inert`) y un doble clic en la tarjeta no cierra el vídeo recién abierto.
-- **Cambiar de vídeo otro año:** (1) poner las fechas nuevas en `VIDEO_DESDE` y `VIDEO_HASTA` (script del `<head>`); (2) sustituir el identificador en `var ID='3kAxBiZMx8k'` (script del final de `index.html`); (3) sustituir la miniatura `img/felicitacion_navidad.webp` (mismo nombre); (4) cambiar la duración «0:48» del texto y del `aria-label`; (5) subir `?v=`. Para retirarlo, `?video=off` en pruebas o quitar la clase `vid` del script del `<head>`.
-- **Requisitos en YouTube Studio:** visibilidad pública u oculta (nunca privada), «Permitir inserción» activado y sin reclamaciones de derechos de la música (pestaña «Derechos de autor»). El vídeo anterior (`PVM7KQfiPCQ`) se comprobó el 07/12/2026. El nuevo (`3kAxBiZMx8k`, v43) se comprobó el 08/12/2026: inserción permitida y reproducción correcta dentro de www.nerbitarte.com; reclamaciones de música **sin verificar**.
+- **Cambiar de vídeo otro año:** (1) poner las fechas nuevas en `VIDEO_DESDE` y `VIDEO_HASTA` (script del `<head>`); (2) sustituir el identificador en `var ID='T9St4DSJw0c'` (script del final de `index.html`); (3) sustituir la miniatura `img/felicitacion_navidad.webp` (mismo nombre); (4) cambiar la duración «0:48» del texto y del `aria-label`; (5) subir `?v=`. Para retirarlo, `?video=off` en pruebas o quitar la clase `vid` del script del `<head>`.
+- **Requisitos en YouTube Studio:** visibilidad pública u oculta (nunca privada), «Permitir inserción» activado y sin reclamaciones de derechos de la música (pestaña «Derechos de autor»). Vídeos anteriores: `PVM7KQfiPCQ` (v41) y `3kAxBiZMx8k` (v43). El actual (`T9St4DSJw0c`, v44) responde a la consulta de inserción de YouTube (24/12/2026); reproducción dentro de www.nerbitarte.com y reclamaciones de música **sin verificar**.
